@@ -31,7 +31,7 @@ module DocSpring
     # Print pages in landscape orientation.
     attr_accessor :landscape
 
-    # Print background colors and images.
+    # Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
     attr_accessor :print_background
 
     # The top margin, with a unit, such as `1in` or `20mm`. The top and bottom margins together must be less than the page's height.

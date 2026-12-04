@@ -34,7 +34,7 @@ module DocSpring
     # Whether the fields are being re-imported from this PDF (`reimport_fields` when the PDF was replaced): `requested` while DocSpring processes the PDF, then `imported`, or `no_fields` when the PDF had no fillable fields and the template kept its fields. `none` when no re-import was asked for, or when it couldn't run (the PDF couldn't be processed, or the template was locked or published while it was).
     attr_accessor :field_reimport_state
 
-    # Each page's width and height in PDF points. Null until the PDF has been processed.
+    # The width and height in PDF points of each page of the PDF, in the PDF's own order: with a `page_list`, page 1 of the generated PDFs is the page `page_list.pages[0]` names. Null until the PDF has been processed.
     attr_accessor :page_dimensions
 
     # Whether the PDF has fillable form fields. Null until DocSpring has read the PDF, and for a Word document.

@@ -31,6 +31,9 @@ module DocSpring
     # A locked template can't be changed or deleted until it's unlocked (`locked` can always be changed).
     attr_accessor :locked
 
+    # A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.
+    attr_accessor :page_list
+
     # Print the submission ID in the footer of each page of PDFs signed through signature requests.
     attr_accessor :add_signature_request_submission_id_footers
 
@@ -169,8 +172,14 @@ module DocSpring
     # Null resets the options to their defaults.
     attr_accessor :html_engine_options
 
-    # Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+    # Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
     attr_accessor :html_escape_data
+
+    # Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+    attr_accessor :markdown
+
+    # What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+    attr_accessor :html_engine
 
     # A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
     attr_accessor :layout
@@ -211,6 +220,7 @@ module DocSpring
         :'output_format' => :'output_format',
         :'parent_folder_id' => :'parent_folder_id',
         :'locked' => :'locked',
+        :'page_list' => :'page_list',
         :'add_signature_request_submission_id_footers' => :'add_signature_request_submission_id_footers',
         :'ai_field_naming_language' => :'ai_field_naming_language',
         :'allow_additional_properties' => :'allow_additional_properties',
@@ -258,6 +268,8 @@ module DocSpring
         :'footer_html' => :'footer_html',
         :'html_engine_options' => :'html_engine_options',
         :'html_escape_data' => :'html_escape_data',
+        :'markdown' => :'markdown',
+        :'html_engine' => :'html_engine',
         :'layout' => :'layout',
         :'override_account_expiry' => :'override_account_expiry',
         :'sync_fields' => :'sync_fields'
@@ -282,6 +294,7 @@ module DocSpring
         :'output_format' => :'OutputFormat',
         :'parent_folder_id' => :'String',
         :'locked' => :'Boolean',
+        :'page_list' => :'TemplatePageListInput',
         :'add_signature_request_submission_id_footers' => :'Boolean',
         :'ai_field_naming_language' => :'AiFieldNamingLanguage',
         :'allow_additional_properties' => :'Boolean',
@@ -329,6 +342,8 @@ module DocSpring
         :'footer_html' => :'String',
         :'html_engine_options' => :'HtmlEngineOptionsInput',
         :'html_escape_data' => :'Boolean',
+        :'markdown' => :'Boolean',
+        :'html_engine' => :'TemplateHTMLEngine',
         :'layout' => :'Hash<String, Object>',
         :'override_account_expiry' => :'Boolean',
         :'sync_fields' => :'Boolean'
@@ -340,6 +355,7 @@ module DocSpring
       Set.new([
         :'description',
         :'parent_folder_id',
+        :'page_list',
         :'encrypt_pdfs_password',
         :'redirect_url',
         :'signature_request_email_attachments',
@@ -404,6 +420,10 @@ module DocSpring
 
       if attributes.key?(:'locked')
         self.locked = attributes[:'locked']
+      end
+
+      if attributes.key?(:'page_list')
+        self.page_list = attributes[:'page_list']
       end
 
       if attributes.key?(:'add_signature_request_submission_id_footers')
@@ -612,6 +632,14 @@ module DocSpring
         self.html_escape_data = attributes[:'html_escape_data']
       end
 
+      if attributes.key?(:'markdown')
+        self.markdown = attributes[:'markdown']
+      end
+
+      if attributes.key?(:'html_engine')
+        self.html_engine = attributes[:'html_engine']
+      end
+
       if attributes.key?(:'layout')
         if (value = attributes[:'layout']).is_a?(Hash) || value.nil?
           self.layout = value
@@ -662,6 +690,7 @@ module DocSpring
           output_format == o.output_format &&
           parent_folder_id == o.parent_folder_id &&
           locked == o.locked &&
+          page_list == o.page_list &&
           add_signature_request_submission_id_footers == o.add_signature_request_submission_id_footers &&
           ai_field_naming_language == o.ai_field_naming_language &&
           allow_additional_properties == o.allow_additional_properties &&
@@ -709,6 +738,8 @@ module DocSpring
           footer_html == o.footer_html &&
           html_engine_options == o.html_engine_options &&
           html_escape_data == o.html_escape_data &&
+          markdown == o.markdown &&
+          html_engine == o.html_engine &&
           layout == o.layout &&
           override_account_expiry == o.override_account_expiry &&
           sync_fields == o.sync_fields
@@ -723,7 +754,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, output_format, parent_folder_id, locked, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, slack_webhook_url, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, layout, override_account_expiry, sync_fields].hash
+      [name, description, output_format, parent_folder_id, locked, page_list, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, slack_webhook_url, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, sync_fields].hash
     end
 
     # Builds the object from hash

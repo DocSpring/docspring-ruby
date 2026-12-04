@@ -28,6 +28,9 @@ module DocSpring
     # Why AI naming failed or was skipped: `unavailable` (the AI service was unavailable: set up the fields again later), `error`, `credits` (the account had no free AI pages or credits left) or `skipped` (someone skipped AI setup in the template editor). Null when `ai_naming` is.
     attr_accessor :ai_error
 
+    # True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+    attr_accessor :ai_daily_pool
+
     # While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise.
     attr_accessor :detected_boxes
 
@@ -60,6 +63,7 @@ module DocSpring
         :'fields' => :'fields',
         :'ai_naming' => :'ai_naming',
         :'ai_error' => :'ai_error',
+        :'ai_daily_pool' => :'ai_daily_pool',
         :'detected_boxes' => :'detected_boxes'
       }
     end
@@ -81,6 +85,7 @@ module DocSpring
         :'fields' => :'TemplatePageFieldsStatus',
         :'ai_naming' => :'TemplatePageAiNamingStatus',
         :'ai_error' => :'TemplatePageAiError',
+        :'ai_daily_pool' => :'Boolean',
         :'detected_boxes' => :'Array<Array<Float>>'
       }
     end
@@ -144,6 +149,12 @@ module DocSpring
         self.ai_error = nil
       end
 
+      if attributes.key?(:'ai_daily_pool')
+        self.ai_daily_pool = attributes[:'ai_daily_pool']
+      else
+        self.ai_daily_pool = nil
+      end
+
       if attributes.key?(:'detected_boxes')
         if (value = attributes[:'detected_boxes']).is_a?(Array) || value.nil?
           self.detected_boxes = value
@@ -166,6 +177,10 @@ module DocSpring
         invalid_properties.push('invalid value for "fields", fields cannot be nil.')
       end
 
+      if @ai_daily_pool.nil?
+        invalid_properties.push('invalid value for "ai_daily_pool", ai_daily_pool cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -175,6 +190,7 @@ module DocSpring
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @image.nil?
       return false if @fields.nil?
+      return false if @ai_daily_pool.nil?
       true
     end
 
@@ -198,6 +214,16 @@ module DocSpring
       @fields = fields
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] ai_daily_pool Value to be assigned
+    def ai_daily_pool=(ai_daily_pool)
+      if ai_daily_pool.nil?
+        fail ArgumentError, 'ai_daily_pool cannot be nil'
+      end
+
+      @ai_daily_pool = ai_daily_pool
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -207,6 +233,7 @@ module DocSpring
           fields == o.fields &&
           ai_naming == o.ai_naming &&
           ai_error == o.ai_error &&
+          ai_daily_pool == o.ai_daily_pool &&
           detected_boxes == o.detected_boxes
     end
 
@@ -219,7 +246,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [image, fields, ai_naming, ai_error, detected_boxes].hash
+      [image, fields, ai_naming, ai_error, ai_daily_pool, detected_boxes].hash
     end
 
     # Builds the object from hash

@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Ruby code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.7.0. Requires Ruby >= 2.7.
+Version 4.8.0. Requires Ruby >= 2.7.
 
 ## Install and configure
 
@@ -90,8 +90,10 @@ Ruby code for every method.
 
 | Method | Description |
 | ------ | ----------- |
+| [`add_page_numbers`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#add_page_numbers) | Add page numbers |
 | [`add_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#add_template_fields) | Add fields to a template |
 | [`ask_support_help`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#ask_support_help) | Ask for help |
+| [`compress_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#compress_pdf) | Compress a PDF |
 | [`copy_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#copy_template) | Copy a template |
 | [`create_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_account_email_action) | Create an account email action |
 | [`create_combined_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_combined_pdf) | Combine PDFs |
@@ -106,16 +108,21 @@ Ruby code for every method.
 | [`create_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_template) | Create a template |
 | [`create_template_preview`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_template_preview) | Preview a template with data |
 | [`create_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_webhook) | Create a webhook |
+| [`decrypt_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#decrypt_pdf) | Decrypt a PDF |
 | [`delete_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_account_email_action) | Delete an account email action |
 | [`delete_custom_file`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_custom_file) | Delete a custom file |
 | [`delete_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_action) | Delete an email action |
 | [`delete_email_action_customization`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_action_customization) | Reset an account email action's customization |
 | [`delete_email_domain`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_domain) | Remove an email domain |
 | [`delete_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_folder) | Delete a folder |
+| [`delete_job`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_job) | Delete a job |
 | [`delete_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_template) | Delete a template |
 | [`delete_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_webhook) | Delete a webhook |
+| [`encrypt_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#encrypt_pdf) | Encrypt a PDF |
 | [`expire_combined_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#expire_combined_pdf) | Expire a combined PDF |
 | [`expire_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#expire_submission) | Expire a submission |
+| [`extract_pages`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#extract_pages) | Extract pages from a PDF |
+| [`flatten_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#flatten_pdf) | Flatten a PDF |
 | [`generate_submission_files`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#generate_submission_files) | Generate more files |
 | [`generate_submission_preview`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#generate_submission_preview) | Generate a preview PDF |
 | [`get_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_account_email_action) | Get an account email action |
@@ -124,6 +131,7 @@ Ruby code for every method.
 | [`get_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_email_action) | Get an email action |
 | [`get_email_domain`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_email_domain) | Get an email domain |
 | [`get_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_folder) | Get a folder |
+| [`get_job`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_job) | Get a job |
 | [`get_presign_url`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_presign_url) | Get a presigned URL to upload a file |
 | [`get_signature_request`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_signature_request) | Get a signature request |
 | [`get_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_submission) | Get a submission |
@@ -137,30 +145,38 @@ Ruby code for every method.
 | [`get_template_preview`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_template_preview) | Get a template preview |
 | [`get_template_schema`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_template_schema) | Get the JSON Schema of a template's submission data |
 | [`get_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_webhook) | Get a webhook |
+| [`html_to_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#html_to_pdf) | Convert HTML to a PDF |
+| [`images_to_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#images_to_pdf) | Convert images to a PDF |
 | [`list_account_email_actions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_account_email_actions) | List account email actions |
 | [`list_combined_pdfs`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_combined_pdfs) | List combined PDFs |
 | [`list_custom_files`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_custom_files) | List custom files |
 | [`list_email_actions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_email_actions) | List email actions |
 | [`list_email_domains`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_email_domains) | List email domains |
 | [`list_folders`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_folders) | List folders |
+| [`list_jobs`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_jobs) | List jobs |
 | [`list_submissions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_submissions) | List submissions |
 | [`list_support_tickets`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_support_tickets) | List support tickets |
 | [`list_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_template_fields) | List a template's fields |
 | [`list_template_submissions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_template_submissions) | List a template's submissions |
 | [`list_templates`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_templates) | List templates |
 | [`list_webhooks`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_webhooks) | List webhooks |
+| [`markdown_to_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#markdown_to_pdf) | Convert Markdown to a PDF |
 | [`move_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#move_folder) | Move a folder |
 | [`move_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#move_template) | Move a template to a folder |
 | [`open_support_ticket`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#open_support_ticket) | Open a support ticket |
+| [`pdf_to_images`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#pdf_to_images) | Render PDF pages as images |
+| [`pdf_to_text`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#pdf_to_text) | Extract text from a PDF |
 | [`publish_template_version`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#publish_template_version) | Publish a template version |
 | [`remove_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#remove_template_fields) | Remove fields from a template |
 | [`rename_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#rename_folder) | Rename a folder |
 | [`reorder_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#reorder_template_fields) | Reorder a template's fields |
 | [`reply_to_support_ticket`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#reply_to_support_ticket) | Reply to a support ticket |
 | [`restore_template_version`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#restore_template_version) | Restore a template version |
+| [`rotate_pages`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#rotate_pages) | Rotate pages |
 | [`send_account_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_account_email_action_test_email) | Send a test email for an account email action |
 | [`send_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_email_action_test_email) | Send a test email |
 | [`send_support_feedback`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_support_feedback) | Send feedback |
+| [`split_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#split_pdf) | Split a PDF |
 | [`test_authentication`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#test_authentication) | Test authentication |
 | [`update_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_account_email_action) | Update an account email action |
 | [`update_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_email_action) | Update an email action |
@@ -174,6 +190,7 @@ Ruby code for every method.
 | [`upload_template_document`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#upload_template_document) | Replace a template's document with an uploaded file |
 | [`validate_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#validate_submission) | Check a submission without creating it |
 | [`verify_email_domain`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#verify_email_domain) | Verify an email domain |
+| [`watermark_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#watermark_pdf) | Watermark a PDF |
 
 ## Errors
 

@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module DocSpring
-  # An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's.
+  # An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's. A blank page that was added to a template (its `page_list`) has no image file: it's a white page of this `width` and `height`.
   class PageImage < ApiModelBase
     # The page number, from 1.
     attr_accessor :page
@@ -25,7 +25,7 @@ module DocSpring
     # The image's height in pixels.
     attr_accessor :height
 
-    # A temporary link to download the image. A submission's is null when your account turns off download links for submissions.
+    # A temporary link to download the image. A submission's is null when your account turns off download links for submissions, and so is a template's blank page's, which has no image file.
     attr_accessor :download_url
 
     # A link to download a submission's image that doesn't expire: it redirects to a new temporary link. It needs your API token or a signed-in session, except for a submission of a template that makes its submissions public. Null for a template's page images.
@@ -37,7 +37,7 @@ module DocSpring
     # The image's media type, `image/png` for a submission's pages or `image/jpeg` for a template's.
     attr_accessor :content_type
 
-    # The image's size in bytes.
+    # The image's size in bytes. 0 for a template's blank page.
     attr_accessor :size
 
     # The SHA-256 hash of the image. Null for a template's page images.

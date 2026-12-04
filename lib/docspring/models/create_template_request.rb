@@ -166,8 +166,14 @@ module DocSpring
     # Null resets the options to their defaults.
     attr_accessor :html_engine_options
 
-    # Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+    # Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
     attr_accessor :html_escape_data
+
+    # Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+    attr_accessor :markdown
+
+    # What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+    attr_accessor :html_engine
 
     # A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
     attr_accessor :layout
@@ -281,6 +287,8 @@ module DocSpring
         :'footer_html' => :'footer_html',
         :'html_engine_options' => :'html_engine_options',
         :'html_escape_data' => :'html_escape_data',
+        :'markdown' => :'markdown',
+        :'html_engine' => :'html_engine',
         :'layout' => :'layout',
         :'override_account_expiry' => :'override_account_expiry',
         :'sync_fields' => :'sync_fields',
@@ -360,6 +368,8 @@ module DocSpring
         :'footer_html' => :'String',
         :'html_engine_options' => :'HtmlEngineOptionsInput',
         :'html_escape_data' => :'Boolean',
+        :'markdown' => :'Boolean',
+        :'html_engine' => :'TemplateHTMLEngine',
         :'layout' => :'Hash<String, Object>',
         :'override_account_expiry' => :'Boolean',
         :'sync_fields' => :'Boolean',
@@ -646,6 +656,14 @@ module DocSpring
         self.html_escape_data = attributes[:'html_escape_data']
       end
 
+      if attributes.key?(:'markdown')
+        self.markdown = attributes[:'markdown']
+      end
+
+      if attributes.key?(:'html_engine')
+        self.html_engine = attributes[:'html_engine']
+      end
+
       if attributes.key?(:'layout')
         if (value = attributes[:'layout']).is_a?(Hash) || value.nil?
           self.layout = value
@@ -793,6 +811,8 @@ module DocSpring
           footer_html == o.footer_html &&
           html_engine_options == o.html_engine_options &&
           html_escape_data == o.html_escape_data &&
+          markdown == o.markdown &&
+          html_engine == o.html_engine &&
           layout == o.layout &&
           override_account_expiry == o.override_account_expiry &&
           sync_fields == o.sync_fields &&
@@ -816,7 +836,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, template_type, output_format, parent_folder_id, locked, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, slack_webhook_url, defaults, field_dependencies, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, layout, override_account_expiry, sync_fields, cache_id, document_url, document_base64, filename, detect_fields, field_source, field_naming, field_logic, include_office_use_fields].hash
+      [name, description, template_type, output_format, parent_folder_id, locked, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, slack_webhook_url, defaults, field_dependencies, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, sync_fields, cache_id, document_url, document_base64, filename, detect_fields, field_source, field_naming, field_logic, include_office_use_fields].hash
     end
 
     # Builds the object from hash

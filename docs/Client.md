@@ -4,8 +4,10 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**add_page_numbers**](Client.md#add_page_numbers) | **POST** /jobs/add_page_numbers | Add page numbers |
 | [**add_template_fields**](Client.md#add_template_fields) | **POST** /templates/{template_id}/fields | Add fields to a template |
 | [**ask_support_help**](Client.md#ask_support_help) | **POST** /support/help | Ask for help |
+| [**compress_pdf**](Client.md#compress_pdf) | **POST** /jobs/compress_pdf | Compress a PDF |
 | [**copy_template**](Client.md#copy_template) | **POST** /templates/{template_id}/copy | Copy a template |
 | [**create_account_email_action**](Client.md#create_account_email_action) | **POST** /email_actions | Create an account email action |
 | [**create_combined_pdf**](Client.md#create_combined_pdf) | **POST** /combined_pdfs | Combine PDFs |
@@ -20,16 +22,21 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**create_template**](Client.md#create_template) | **POST** /templates | Create a template |
 | [**create_template_preview**](Client.md#create_template_preview) | **POST** /templates/{template_id}/previews | Preview a template with data |
 | [**create_webhook**](Client.md#create_webhook) | **POST** /webhooks | Create a webhook |
+| [**decrypt_pdf**](Client.md#decrypt_pdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF |
 | [**delete_account_email_action**](Client.md#delete_account_email_action) | **DELETE** /email_actions/{email_action_id} | Delete an account email action |
 | [**delete_custom_file**](Client.md#delete_custom_file) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file |
 | [**delete_email_action**](Client.md#delete_email_action) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action |
 | [**delete_email_action_customization**](Client.md#delete_email_action_customization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization |
 | [**delete_email_domain**](Client.md#delete_email_domain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain |
 | [**delete_folder**](Client.md#delete_folder) | **DELETE** /folders/{folder_id} | Delete a folder |
+| [**delete_job**](Client.md#delete_job) | **DELETE** /jobs/{job_id} | Delete a job |
 | [**delete_template**](Client.md#delete_template) | **DELETE** /templates/{template_id} | Delete a template |
 | [**delete_webhook**](Client.md#delete_webhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook |
+| [**encrypt_pdf**](Client.md#encrypt_pdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF |
 | [**expire_combined_pdf**](Client.md#expire_combined_pdf) | **DELETE** /combined_pdfs/{combined_pdf_id} | Expire a combined PDF |
 | [**expire_submission**](Client.md#expire_submission) | **DELETE** /submissions/{submission_id} | Expire a submission |
+| [**extract_pages**](Client.md#extract_pages) | **POST** /jobs/extract_pages | Extract pages from a PDF |
+| [**flatten_pdf**](Client.md#flatten_pdf) | **POST** /jobs/flatten_pdf | Flatten a PDF |
 | [**generate_submission_files**](Client.md#generate_submission_files) | **POST** /submissions/{submission_id}/generate_files | Generate more files |
 | [**generate_submission_preview**](Client.md#generate_submission_preview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF |
 | [**get_account_email_action**](Client.md#get_account_email_action) | **GET** /email_actions/{email_action_id} | Get an account email action |
@@ -38,6 +45,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**get_email_action**](Client.md#get_email_action) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action |
 | [**get_email_domain**](Client.md#get_email_domain) | **GET** /email_domains/{email_domain_id} | Get an email domain |
 | [**get_folder**](Client.md#get_folder) | **GET** /folders/{folder_id} | Get a folder |
+| [**get_job**](Client.md#get_job) | **GET** /jobs/{job_id} | Get a job |
 | [**get_presign_url**](Client.md#get_presign_url) | **GET** /uploads/presign | Get a presigned URL to upload a file |
 | [**get_signature_request**](Client.md#get_signature_request) | **GET** /signature_requests/{signature_request_id} | Get a signature request |
 | [**get_submission**](Client.md#get_submission) | **GET** /submissions/{submission_id} | Get a submission |
@@ -51,30 +59,38 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**get_template_preview**](Client.md#get_template_preview) | **GET** /templates/{template_id}/previews/{preview_id} | Get a template preview |
 | [**get_template_schema**](Client.md#get_template_schema) | **GET** /templates/{template_id}/schema | Get the JSON Schema of a template's submission data |
 | [**get_webhook**](Client.md#get_webhook) | **GET** /webhooks/{webhook_id} | Get a webhook |
+| [**html_to_pdf**](Client.md#html_to_pdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF |
+| [**images_to_pdf**](Client.md#images_to_pdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF |
 | [**list_account_email_actions**](Client.md#list_account_email_actions) | **GET** /email_actions | List account email actions |
 | [**list_combined_pdfs**](Client.md#list_combined_pdfs) | **GET** /combined_pdfs | List combined PDFs |
 | [**list_custom_files**](Client.md#list_custom_files) | **GET** /custom_files | List custom files |
 | [**list_email_actions**](Client.md#list_email_actions) | **GET** /templates/{template_id}/email_actions | List email actions |
 | [**list_email_domains**](Client.md#list_email_domains) | **GET** /email_domains | List email domains |
 | [**list_folders**](Client.md#list_folders) | **GET** /folders | List folders |
+| [**list_jobs**](Client.md#list_jobs) | **GET** /jobs | List jobs |
 | [**list_submissions**](Client.md#list_submissions) | **GET** /submissions | List submissions |
 | [**list_support_tickets**](Client.md#list_support_tickets) | **GET** /support/tickets | List support tickets |
 | [**list_template_fields**](Client.md#list_template_fields) | **GET** /templates/{template_id}/fields | List a template's fields |
 | [**list_template_submissions**](Client.md#list_template_submissions) | **GET** /templates/{template_id}/submissions | List a template's submissions |
 | [**list_templates**](Client.md#list_templates) | **GET** /templates | List templates |
 | [**list_webhooks**](Client.md#list_webhooks) | **GET** /webhooks | List webhooks |
+| [**markdown_to_pdf**](Client.md#markdown_to_pdf) | **POST** /jobs/markdown_to_pdf | Convert Markdown to a PDF |
 | [**move_folder**](Client.md#move_folder) | **POST** /folders/{folder_id}/move | Move a folder |
 | [**move_template**](Client.md#move_template) | **POST** /templates/{template_id}/move | Move a template to a folder |
 | [**open_support_ticket**](Client.md#open_support_ticket) | **POST** /support/tickets | Open a support ticket |
+| [**pdf_to_images**](Client.md#pdf_to_images) | **POST** /jobs/pdf_to_images | Render PDF pages as images |
+| [**pdf_to_text**](Client.md#pdf_to_text) | **POST** /jobs/pdf_to_text | Extract text from a PDF |
 | [**publish_template_version**](Client.md#publish_template_version) | **POST** /templates/{template_id}/publish_version | Publish a template version |
 | [**remove_template_fields**](Client.md#remove_template_fields) | **POST** /templates/{template_id}/fields/remove | Remove fields from a template |
 | [**rename_folder**](Client.md#rename_folder) | **POST** /folders/{folder_id}/rename | Rename a folder |
 | [**reorder_template_fields**](Client.md#reorder_template_fields) | **POST** /templates/{template_id}/fields/reorder | Reorder a template's fields |
 | [**reply_to_support_ticket**](Client.md#reply_to_support_ticket) | **POST** /support/tickets/{ticket_id}/replies | Reply to a support ticket |
 | [**restore_template_version**](Client.md#restore_template_version) | **POST** /templates/{template_id}/restore_version | Restore a template version |
+| [**rotate_pages**](Client.md#rotate_pages) | **POST** /jobs/rotate_pages | Rotate pages |
 | [**send_account_email_action_test_email**](Client.md#send_account_email_action_test_email) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action |
 | [**send_email_action_test_email**](Client.md#send_email_action_test_email) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email |
 | [**send_support_feedback**](Client.md#send_support_feedback) | **POST** /support/feedback | Send feedback |
+| [**split_pdf**](Client.md#split_pdf) | **POST** /jobs/split_pdf | Split a PDF |
 | [**test_authentication**](Client.md#test_authentication) | **GET** /authentication | Test authentication |
 | [**update_account_email_action**](Client.md#update_account_email_action) | **PUT** /email_actions/{email_action_id} | Update an account email action |
 | [**update_email_action**](Client.md#update_email_action) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action |
@@ -88,6 +104,83 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**upload_template_document**](Client.md#upload_template_document) | **PUT** /templates/{template_id}/document/upload | Replace a template's document with an uploaded file |
 | [**validate_submission**](Client.md#validate_submission) | **POST** /templates/{template_id}/submissions/validate | Check a submission without creating it |
 | [**verify_email_domain**](Client.md#verify_email_domain) | **POST** /email_domains/{email_domain_id}/verify | Verify an email domain |
+| [**watermark_pdf**](Client.md#watermark_pdf) | **POST** /jobs/watermark_pdf | Watermark a PDF |
+
+
+## add_page_numbers
+
+> <Job> add_page_numbers(body, opts)
+
+Add page numbers
+
+Numbers the pages with a label such as "Page 2 of 9", where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::AddPageNumbersRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # AddPageNumbersRequest | The PDF, and where to put the page numbers.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Add page numbers
+  result = api_instance.add_page_numbers(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->add_page_numbers: #{e}"
+end
+```
+
+#### Using the add_page_numbers_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> add_page_numbers_with_http_info(body, opts)
+
+```ruby
+begin
+  # Add page numbers
+  data, status_code, headers = api_instance.add_page_numbers_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->add_page_numbers_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**AddPageNumbersRequest**](AddPageNumbersRequest.md) | The PDF, and where to put the page numbers. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## add_template_fields
@@ -172,7 +265,7 @@ end
 
 Ask for help
 
-Asks DocSpring's AI help a question, and answers it at once from DocSpring's documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).  It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
+Asks DocSpring's AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what's planned. It knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`). For a follow-up, send the questions and answers so far as `conversation`.  Tokens and keys it recognises, and the values of a submission's `data` object, are removed from the question before it's stored or answered. It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
 
 ### Examples
 
@@ -231,6 +324,82 @@ end
 ### Return type
 
 [**SupportHelp**](SupportHelp.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## compress_pdf
+
+> <Job> compress_pdf(body, opts)
+
+Compress a PDF
+
+Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::CompressPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # CompressPdfRequest | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Compress a PDF
+  result = api_instance.compress_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->compress_pdf: #{e}"
+end
+```
+
+#### Using the compress_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> compress_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Compress a PDF
+  data, status_code, headers = api_instance.compress_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->compress_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**CompressPdfRequest**](CompressPdfRequest.md) | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -1302,6 +1471,82 @@ end
 - **Accept**: application/json
 
 
+## decrypt_pdf
+
+> <Job> decrypt_pdf(body, opts)
+
+Decrypt a PDF
+
+Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::DecryptPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # DecryptPdfRequest | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Decrypt a PDF
+  result = api_instance.decrypt_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->decrypt_pdf: #{e}"
+end
+```
+
+#### Using the decrypt_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> decrypt_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Decrypt a PDF
+  data, status_code, headers = api_instance.decrypt_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->decrypt_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**DecryptPdfRequest**](DecryptPdfRequest.md) | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## delete_account_email_action
 
 > <EmailAction> delete_account_email_action(email_action_id, opts)
@@ -1750,6 +1995,80 @@ end
 - **Accept**: application/json
 
 
+## delete_job
+
+> <Job> delete_job(job_id, opts)
+
+Delete a job
+
+Deletes a job's files now, instead of when it expires, and returns the expired job. A job that hasn't finished is cancelled: it fails with an `error_message` saying it was deleted, and isn't charged.
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+job_id = 'job_1234567890abcdef05' # String | The job's ID.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Delete a job
+  result = api_instance.delete_job(job_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_job: #{e}"
+end
+```
+
+#### Using the delete_job_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> delete_job_with_http_info(job_id, opts)
+
+```ruby
+begin
+  # Delete a job
+  data, status_code, headers = api_instance.delete_job_with_http_info(job_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_job_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **job_id** | **String** | The job's ID. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## delete_template
 
 > <Template> delete_template(template_id, opts)
@@ -1900,6 +2219,82 @@ end
 - **Accept**: application/json
 
 
+## encrypt_pdf
+
+> <Job> encrypt_pdf(body, opts)
+
+Encrypt a PDF
+
+Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job's `options`.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::EncryptPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # EncryptPdfRequest | The PDF, and the passwords and permissions to encrypt it with (AES-256).
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Encrypt a PDF
+  result = api_instance.encrypt_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->encrypt_pdf: #{e}"
+end
+```
+
+#### Using the encrypt_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> encrypt_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Encrypt a PDF
+  data, status_code, headers = api_instance.encrypt_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->encrypt_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**EncryptPdfRequest**](EncryptPdfRequest.md) | The PDF, and the passwords and permissions to encrypt it with (AES-256). |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## expire_combined_pdf
 
 > <CombinedPdf> expire_combined_pdf(combined_pdf_id, opts)
@@ -2045,6 +2440,158 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## extract_pages
+
+> <Job> extract_pages(body, opts)
+
+Extract pages from a PDF
+
+Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::ExtractPagesRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'}), pages: 'pages_example'}) # ExtractPagesRequest | The PDF, and the pages to put in the new one.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Extract pages from a PDF
+  result = api_instance.extract_pages(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->extract_pages: #{e}"
+end
+```
+
+#### Using the extract_pages_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> extract_pages_with_http_info(body, opts)
+
+```ruby
+begin
+  # Extract pages from a PDF
+  data, status_code, headers = api_instance.extract_pages_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->extract_pages_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**ExtractPagesRequest**](ExtractPagesRequest.md) | The PDF, and the pages to put in the new one. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## flatten_pdf
+
+> <Job> flatten_pdf(body, opts)
+
+Flatten a PDF
+
+Draws a PDF's form fields and annotations into its pages, so they can't be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::FlattenPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # FlattenPdfRequest | The PDF whose form fields and annotations become part of its pages, so they can't be changed.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Flatten a PDF
+  result = api_instance.flatten_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->flatten_pdf: #{e}"
+end
+```
+
+#### Using the flatten_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> flatten_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Flatten a PDF
+  data, status_code, headers = api_instance.flatten_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->flatten_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**FlattenPdfRequest**](FlattenPdfRequest.md) | The PDF whose form fields and annotations become part of its pages, so they can't be changed. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -2611,6 +3158,76 @@ end
 ### Return type
 
 [**Folder**](Folder.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_job
+
+> <Job> get_job(job_id)
+
+Get a job
+
+Returns a job, with temporary links to download the files it made once it has run.
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+job_id = 'job_1234567890abcdef05' # String | The job's ID.
+
+begin
+  # Get a job
+  result = api_instance.get_job(job_id)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_job: #{e}"
+end
+```
+
+#### Using the get_job_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> get_job_with_http_info(job_id)
+
+```ruby
+begin
+  # Get a job
+  data, status_code, headers = api_instance.get_job_with_http_info(job_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_job_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **job_id** | **String** | The job's ID. |  |
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -3279,7 +3896,7 @@ end
 
 Get images of a template's pages
 
-Returns a JPEG image of each page of a PDF template's PDF, with temporary links to download them: the draft's PDF, or a published version's. Use them to see the pages that fields are placed on. 
+Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft's pages, or a published version's. Use them to see the pages that fields are placed on. They're the pages the template's generated PDFs have, in their order (its `page_list`). 
 
 ### Examples
 
@@ -3560,6 +4177,158 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## html_to_pdf
+
+> <Job> html_to_pdf(body, opts)
+
+Convert HTML to a PDF
+
+Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring's Standard engine converts it, which doesn't run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::HTMLToPdfRequest.new # HTMLToPdfRequest | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Convert HTML to a PDF
+  result = api_instance.html_to_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->html_to_pdf: #{e}"
+end
+```
+
+#### Using the html_to_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> html_to_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Convert HTML to a PDF
+  data, status_code, headers = api_instance.html_to_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->html_to_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**HTMLToPdfRequest**](HTMLToPdfRequest.md) | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## images_to_pdf
+
+> <Job> images_to_pdf(body, opts)
+
+Convert images to a PDF
+
+Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::ImagesToPdfRequest.new({inputs: [DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})]}) # ImagesToPdfRequest | The PNG and JPEG images, one per page, in order.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Convert images to a PDF
+  result = api_instance.images_to_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->images_to_pdf: #{e}"
+end
+```
+
+#### Using the images_to_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> images_to_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Convert images to a PDF
+  data, status_code, headers = api_instance.images_to_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->images_to_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**ImagesToPdfRequest**](ImagesToPdfRequest.md) | The PNG and JPEG images, one per page, in order. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -4000,6 +4769,82 @@ end
 ### Return type
 
 [**FolderList**](FolderList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_jobs
+
+> <JobList> list_jobs(opts)
+
+List jobs
+
+Returns the jobs in your account, newest first, one page at a time. Filter them by tool with `operation`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+opts = {
+  operation: DocSpring::JobOperationFilter::SPLIT_PDF, # JobOperationFilter | Only list jobs that ran this tool.
+  limit: 56, # Integer | How many items to return (1-100, default 50).
+  cursor: 'cursor_example' # String | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+}
+
+begin
+  # List jobs
+  result = api_instance.list_jobs(opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_jobs: #{e}"
+end
+```
+
+#### Using the list_jobs_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<JobList>, Integer, Hash)> list_jobs_with_http_info(opts)
+
+```ruby
+begin
+  # List jobs
+  data, status_code, headers = api_instance.list_jobs_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <JobList>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_jobs_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **operation** | [**JobOperationFilter**](.md) | Only list jobs that ran this tool. | [optional] |
+| **limit** | **Integer** | How many items to return (1-100, default 50). | [optional][default to 50] |
+| **cursor** | **String** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
+
+### Return type
+
+[**JobList**](JobList.md)
 
 ### Authorization
 
@@ -4503,6 +5348,82 @@ end
 - **Accept**: application/json
 
 
+## markdown_to_pdf
+
+> <Job> markdown_to_pdf(body, opts)
+
+Convert Markdown to a PDF
+
+Converts GitHub Flavored Markdown to PDF with DocSpring's stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::MarkdownToPdfRequest.new # MarkdownToPdfRequest | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Convert Markdown to a PDF
+  result = api_instance.markdown_to_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->markdown_to_pdf: #{e}"
+end
+```
+
+#### Using the markdown_to_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> markdown_to_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Convert Markdown to a PDF
+  data, status_code, headers = api_instance.markdown_to_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->markdown_to_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**MarkdownToPdfRequest**](MarkdownToPdfRequest.md) | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## move_folder
 
 > <Folder> move_folder(folder_id, body, opts)
@@ -4661,7 +5582,7 @@ end
 
 Open a support ticket
 
-Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed from tickets and replies before they're stored. 
 
 ### Examples
 
@@ -4718,6 +5639,158 @@ end
 ### Return type
 
 [**SupportTicket**](SupportTicket.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## pdf_to_images
+
+> <Job> pdf_to_images(body, opts)
+
+Render PDF pages as images
+
+Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::PDFToImagesRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # PDFToImagesRequest | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Render PDF pages as images
+  result = api_instance.pdf_to_images(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->pdf_to_images: #{e}"
+end
+```
+
+#### Using the pdf_to_images_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> pdf_to_images_with_http_info(body, opts)
+
+```ruby
+begin
+  # Render PDF pages as images
+  data, status_code, headers = api_instance.pdf_to_images_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->pdf_to_images_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**PDFToImagesRequest**](PDFToImagesRequest.md) | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## pdf_to_text
+
+> <Job> pdf_to_text(body, opts)
+
+Extract text from a PDF
+
+Extracts a PDF's text into a .txt file, in reading order. Scanned pages have no text (there's no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::PDFToTextRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # PDFToTextRequest | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet).
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Extract text from a PDF
+  result = api_instance.pdf_to_text(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->pdf_to_text: #{e}"
+end
+```
+
+#### Using the pdf_to_text_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> pdf_to_text_with_http_info(body, opts)
+
+```ruby
+begin
+  # Extract text from a PDF
+  data, status_code, headers = api_instance.pdf_to_text_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->pdf_to_text_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**PDFToTextRequest**](PDFToTextRequest.md) | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet). |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -5185,6 +6258,82 @@ end
 - **Accept**: application/json
 
 
+## rotate_pages
+
+> <Job> rotate_pages(body, opts)
+
+Rotate pages
+
+Turns pages by 90, 180 or 270 degrees, added to each page's own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::RotatePagesRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'}), angle: 37}) # RotatePagesRequest | The PDF, and the pages to rotate.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Rotate pages
+  result = api_instance.rotate_pages(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->rotate_pages: #{e}"
+end
+```
+
+#### Using the rotate_pages_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> rotate_pages_with_http_info(body, opts)
+
+```ruby
+begin
+  # Rotate pages
+  data, status_code, headers = api_instance.rotate_pages_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->rotate_pages_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**RotatePagesRequest**](RotatePagesRequest.md) | The PDF, and the pages to rotate. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## send_account_email_action_test_email
 
 > <EmailActionTestEmail> send_account_email_action_test_email(email_action_id, opts)
@@ -5343,7 +6492,7 @@ end
 
 Send feedback
 
-Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed before it's stored. 
 
 ### Examples
 
@@ -5400,6 +6549,82 @@ end
 ### Return type
 
 [**SupportFeedback**](SupportFeedback.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## split_pdf
+
+> <Job> split_pdf(body, opts)
+
+Split a PDF
+
+Splits a PDF into a file per page, a file every few pages (`pages_per_file`), or a file per range (`ranges`).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::SplitPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'})}) # SplitPdfRequest | The PDF to split, and where to split it. A job makes at most 100 files.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Split a PDF
+  result = api_instance.split_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->split_pdf: #{e}"
+end
+```
+
+#### Using the split_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> split_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Split a PDF
+  data, status_code, headers = api_instance.split_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->split_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**SplitPdfRequest**](SplitPdfRequest.md) | The PDF to split, and where to split it. A job makes at most 100 files. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -6421,5 +7646,81 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## watermark_pdf
+
+> <Job> watermark_pdf(body, opts)
+
+Watermark a PDF
+
+Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::WatermarkPdfRequest.new({input: DocSpring::Base64JobSource.new({type: 'type_example', data: 'data_example'}), text: 'text_example'}) # WatermarkPdfRequest | The PDF, and the text to put across its pages.
+opts = {
+  wait: true, # Boolean | Wait until the job has run before responding. Default true on sync.api hosts.
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Watermark a PDF
+  result = api_instance.watermark_pdf(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->watermark_pdf: #{e}"
+end
+```
+
+#### Using the watermark_pdf_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Job>, Integer, Hash)> watermark_pdf_with_http_info(body, opts)
+
+```ruby
+begin
+  # Watermark a PDF
+  data, status_code, headers = api_instance.watermark_pdf_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Job>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->watermark_pdf_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**WatermarkPdfRequest**](WatermarkPdfRequest.md) | The PDF, and the text to put across its pages. |  |
+| **wait** | **Boolean** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional] |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
