@@ -509,6 +509,77 @@ end
       return data, status_code, headers
     end
 
+    # Create an account Slack notification
+    # Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+    # @param body [CreateAccountSlackNotificationRequest] The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def create_account_slack_notification(body, opts = {})
+      data, _status_code, _headers = create_account_slack_notification_with_http_info(body, opts)
+      data
+    end
+
+    # Create an account Slack notification
+    # Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+    # @param body [CreateAccountSlackNotificationRequest] The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def create_account_slack_notification_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.create_account_slack_notification ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Client.create_account_slack_notification"
+      end
+      # resource path
+      local_var_path = '/slack_notifications'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.create_account_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#create_account_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Combine PDFs
     # Merges PDFs into one: submissions, other combined PDFs, templates, custom files (POST /custom_files) and PDFs from URLs, in the order of `source_pdfs`. The PDF is generated in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /combined_pdfs/{combined_pdf_id} until `state` isn't `pending`.  A template source merges the template's processed PDF by default: the PDF submissions are filled in on, decrypted and with its form fields removed. Pass `processed: false` to merge the PDF as it was uploaded. 
     # @param body [CreateCombinedPdfRequest] The PDFs to merge, and the combined PDF's settings.
@@ -1019,6 +1090,83 @@ end
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#create_signature_request_token\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a Slack notification
+    # Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+    # @param template_id [String] The template's ID.
+    # @param body [CreateSlackNotificationRequest] The Slack notification to create. Properties left out get their defaults.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def create_slack_notification(template_id, body, opts = {})
+      data, _status_code, _headers = create_slack_notification_with_http_info(template_id, body, opts)
+      data
+    end
+
+    # Create a Slack notification
+    # Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+    # @param template_id [String] The template's ID.
+    # @param body [CreateSlackNotificationRequest] The Slack notification to create. Properties left out get their defaults.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def create_slack_notification_with_http_info(template_id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.create_slack_notification ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.create_slack_notification"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Client.create_slack_notification"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications'.sub('{template_id}', CGI.escape(template_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.create_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#create_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1545,6 +1693,72 @@ end
       return data, status_code, headers
     end
 
+    # Delete an account Slack notification
+    # Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def delete_account_slack_notification(slack_notification_id, opts = {})
+      data, _status_code, _headers = delete_account_slack_notification_with_http_info(slack_notification_id, opts)
+      data
+    end
+
+    # Delete an account Slack notification
+    # Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def delete_account_slack_notification_with_http_info(slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.delete_account_slack_notification ...'
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.delete_account_slack_notification"
+      end
+      # resource path
+      local_var_path = '/slack_notifications/{slack_notification_id}'.sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.delete_account_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#delete_account_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete a custom file
     # Deletes a custom file and returns it. Use a live API token: test tokens can't delete custom files. 
     # @param custom_file_id [String] The custom file's ID.
@@ -1949,6 +2163,150 @@ end
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#delete_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a Slack notification
+    # Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def delete_slack_notification(template_id, slack_notification_id, opts = {})
+      data, _status_code, _headers = delete_slack_notification_with_http_info(template_id, slack_notification_id, opts)
+      data
+    end
+
+    # Delete a Slack notification
+    # Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def delete_slack_notification_with_http_info(template_id, slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.delete_slack_notification ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.delete_slack_notification"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.delete_slack_notification"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.delete_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#delete_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reset an account Slack notification's customization
+    # Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The ID of one of your account's Slack notifications that posts for the template.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def delete_slack_notification_customization(template_id, slack_notification_id, opts = {})
+      data, _status_code, _headers = delete_slack_notification_customization_with_http_info(template_id, slack_notification_id, opts)
+      data
+    end
+
+    # Reset an account Slack notification's customization
+    # Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The ID of one of your account's Slack notifications that posts for the template.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def delete_slack_notification_customization_with_http_info(template_id, slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.delete_slack_notification_customization ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.delete_slack_notification_customization"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.delete_slack_notification_customization"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}/customization'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.delete_slack_notification_customization",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#delete_slack_notification_customization\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2651,6 +3009,69 @@ end
       return data, status_code, headers
     end
 
+    # Get an account Slack notification
+    # Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @return [SlackNotification]
+    def get_account_slack_notification(slack_notification_id, opts = {})
+      data, _status_code, _headers = get_account_slack_notification_with_http_info(slack_notification_id, opts)
+      data
+    end
+
+    # Get an account Slack notification
+    # Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def get_account_slack_notification_with_http_info(slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.get_account_slack_notification ...'
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.get_account_slack_notification"
+      end
+      # resource path
+      local_var_path = '/slack_notifications/{slack_notification_id}'.sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.get_account_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#get_account_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get a combined PDF
     # Returns a combined PDF, with a temporary link to download it once it has been generated.
     # @param combined_pdf_id [String] The combined PDF's ID.
@@ -3151,6 +3572,75 @@ end
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#get_signature_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a Slack notification
+    # Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @return [SlackNotification]
+    def get_slack_notification(template_id, slack_notification_id, opts = {})
+      data, _status_code, _headers = get_slack_notification_with_http_info(template_id, slack_notification_id, opts)
+      data
+    end
+
+    # Get a Slack notification
+    # Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def get_slack_notification_with_http_info(template_id, slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.get_slack_notification ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.get_slack_notification"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.get_slack_notification"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.get_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#get_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4096,6 +4586,69 @@ end
       return data, status_code, headers
     end
 
+    # List account Slack notifications
+    # Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit How many items to return (1-100, default 50). (default to 50)
+    # @option opts [String] :cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+    # @return [SlackNotificationList]
+    def list_account_slack_notifications(opts = {})
+      data, _status_code, _headers = list_account_slack_notifications_with_http_info(opts)
+      data
+    end
+
+    # List account Slack notifications
+    # Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit How many items to return (1-100, default 50). (default to 50)
+    # @option opts [String] :cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+    # @return [Array<(SlackNotificationList, Integer, Hash)>] SlackNotificationList data, response status code and response headers
+    def list_account_slack_notifications_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.list_account_slack_notifications ...'
+      end
+      # resource path
+      local_var_path = '/slack_notifications'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotificationList'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.list_account_slack_notifications",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#list_account_slack_notifications\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List combined PDFs
     # Returns the combined PDFs in your account, newest first, one page at a time.
     # @param [Hash] opts the optional parameters
@@ -4482,6 +5035,75 @@ end
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#list_jobs\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List Slack notifications
+    # Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+    # @param template_id [String] The template's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit How many items to return (1-100, default 50). (default to 50)
+    # @option opts [String] :cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+    # @return [SlackNotificationList]
+    def list_slack_notifications(template_id, opts = {})
+      data, _status_code, _headers = list_slack_notifications_with_http_info(template_id, opts)
+      data
+    end
+
+    # List Slack notifications
+    # Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+    # @param template_id [String] The template's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit How many items to return (1-100, default 50). (default to 50)
+    # @option opts [String] :cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+    # @return [Array<(SlackNotificationList, Integer, Hash)>] SlackNotificationList data, response status code and response headers
+    def list_slack_notifications_with_http_info(template_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.list_slack_notifications ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.list_slack_notifications"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications'.sub('{template_id}', CGI.escape(template_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotificationList'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.list_slack_notifications",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#list_slack_notifications\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5998,6 +6620,72 @@ end
       return data, status_code, headers
     end
 
+    # Send a test message for an account Slack notification
+    # Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotificationTestMessage]
+    def send_account_slack_notification_test_message(slack_notification_id, opts = {})
+      data, _status_code, _headers = send_account_slack_notification_test_message_with_http_info(slack_notification_id, opts)
+      data
+    end
+
+    # Send a test message for an account Slack notification
+    # Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotificationTestMessage, Integer, Hash)>] SlackNotificationTestMessage data, response status code and response headers
+    def send_account_slack_notification_test_message_with_http_info(slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.send_account_slack_notification_test_message ...'
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.send_account_slack_notification_test_message"
+      end
+      # resource path
+      local_var_path = '/slack_notifications/{slack_notification_id}/test_message'.sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotificationTestMessage'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.send_account_slack_notification_test_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#send_account_slack_notification_test_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Send a test email
     # Sends the email action's email to the API token's user only, with each field and metadata value shown as its name in brackets, so you can check how it looks. When the email action attaches its files and the template is a PDF template, the test attaches the template's blank PDF. It isn't recorded on any submission. Without a paid plan, the user needs a confirmed email address. 
     # @param template_id [String] The template's ID.
@@ -6066,6 +6754,78 @@ end
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#send_email_action_test_email\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Send a test Slack message
+    # Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotificationTestMessage]
+    def send_slack_notification_test_message(template_id, slack_notification_id, opts = {})
+      data, _status_code, _headers = send_slack_notification_test_message_with_http_info(template_id, slack_notification_id, opts)
+      data
+    end
+
+    # Send a test Slack message
+    # Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotificationTestMessage, Integer, Hash)>] SlackNotificationTestMessage data, response status code and response headers
+    def send_slack_notification_test_message_with_http_info(template_id, slack_notification_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.send_slack_notification_test_message ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.send_slack_notification_test_message"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.send_slack_notification_test_message"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotificationTestMessage'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.send_slack_notification_test_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#send_slack_notification_test_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -6349,6 +7109,83 @@ end
       return data, status_code, headers
     end
 
+    # Update an account Slack notification
+    # Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param body [UpdateAccountSlackNotificationRequest] The settings to change. Properties left out keep their values.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def update_account_slack_notification(slack_notification_id, body, opts = {})
+      data, _status_code, _headers = update_account_slack_notification_with_http_info(slack_notification_id, body, opts)
+      data
+    end
+
+    # Update an account Slack notification
+    # Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+    # @param slack_notification_id [String] The account Slack notification's ID.
+    # @param body [UpdateAccountSlackNotificationRequest] The settings to change. Properties left out keep their values.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def update_account_slack_notification_with_http_info(slack_notification_id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.update_account_slack_notification ...'
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.update_account_slack_notification"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Client.update_account_slack_notification"
+      end
+      # resource path
+      local_var_path = '/slack_notifications/{slack_notification_id}'.sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.update_account_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#update_account_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update an email action
     # Changes an email action's settings. Properties left out keep their values. Set `enabled` to false to stop its emails, or to true to turn it back on after DocSpring turned it off. 
     # @param template_id [String] The template's ID.
@@ -6588,6 +7425,172 @@ end
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Client#update_signature_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a Slack notification
+    # Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param body [UpdateSlackNotificationRequest] The settings to change. Properties left out keep their values.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def update_slack_notification(template_id, slack_notification_id, body, opts = {})
+      data, _status_code, _headers = update_slack_notification_with_http_info(template_id, slack_notification_id, body, opts)
+      data
+    end
+
+    # Update a Slack notification
+    # Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The Slack notification's ID.
+    # @param body [UpdateSlackNotificationRequest] The settings to change. Properties left out keep their values.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def update_slack_notification_with_http_info(template_id, slack_notification_id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.update_slack_notification ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.update_slack_notification"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.update_slack_notification"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Client.update_slack_notification"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.update_slack_notification",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#update_slack_notification\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Customize an account Slack notification for a template
+    # Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The ID of one of your account's Slack notifications that posts for the template.
+    # @param body [UpdateSlackNotificationCustomizationRequest] The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [SlackNotification]
+    def update_slack_notification_customization(template_id, slack_notification_id, body, opts = {})
+      data, _status_code, _headers = update_slack_notification_customization_with_http_info(template_id, slack_notification_id, body, opts)
+      data
+    end
+
+    # Customize an account Slack notification for a template
+    # Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+    # @param template_id [String] The template's ID.
+    # @param slack_notification_id [String] The ID of one of your account's Slack notifications that posts for the template.
+    # @param body [UpdateSlackNotificationCustomizationRequest] The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+    # @return [Array<(SlackNotification, Integer, Hash)>] SlackNotification data, response status code and response headers
+    def update_slack_notification_customization_with_http_info(template_id, slack_notification_id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Client.update_slack_notification_customization ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling Client.update_slack_notification_customization"
+      end
+      # verify the required parameter 'slack_notification_id' is set
+      if @api_client.config.client_side_validation && slack_notification_id.nil?
+        fail ArgumentError, "Missing the required parameter 'slack_notification_id' when calling Client.update_slack_notification_customization"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Client.update_slack_notification_customization"
+      end
+      # resource path
+      local_var_path = '/templates/{template_id}/slack_notifications/{slack_notification_id}/customization'.sub('{template_id}', CGI.escape(template_id.to_s)).sub('{slack_notification_id}', CGI.escape(slack_notification_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SlackNotification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['api_token_basic']
+
+      new_options = opts.merge(
+        :operation => :"Client.update_slack_notification_customization",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Client#update_slack_notification_customization\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

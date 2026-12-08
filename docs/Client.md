@@ -10,6 +10,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**compress_pdf**](Client.md#compress_pdf) | **POST** /jobs/compress_pdf | Compress a PDF |
 | [**copy_template**](Client.md#copy_template) | **POST** /templates/{template_id}/copy | Copy a template |
 | [**create_account_email_action**](Client.md#create_account_email_action) | **POST** /email_actions | Create an account email action |
+| [**create_account_slack_notification**](Client.md#create_account_slack_notification) | **POST** /slack_notifications | Create an account Slack notification |
 | [**create_combined_pdf**](Client.md#create_combined_pdf) | **POST** /combined_pdfs | Combine PDFs |
 | [**create_custom_file_from_upload**](Client.md#create_custom_file_from_upload) | **POST** /custom_files | Create a custom file from an upload |
 | [**create_email_action**](Client.md#create_email_action) | **POST** /templates/{template_id}/email_actions | Create an email action |
@@ -17,6 +18,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**create_folder**](Client.md#create_folder) | **POST** /folders | Create a folder |
 | [**create_signature_request_event**](Client.md#create_signature_request_event) | **POST** /signature_requests/{signature_request_id}/events | Record a signature request event |
 | [**create_signature_request_token**](Client.md#create_signature_request_token) | **POST** /signature_requests/{signature_request_id}/tokens | Create a signature request token |
+| [**create_slack_notification**](Client.md#create_slack_notification) | **POST** /templates/{template_id}/slack_notifications | Create a Slack notification |
 | [**create_submission**](Client.md#create_submission) | **POST** /templates/{template_id}/submissions | Generate a PDF |
 | [**create_submission_batch**](Client.md#create_submission_batch) | **POST** /submissions/batches | Generate PDFs in a batch |
 | [**create_template**](Client.md#create_template) | **POST** /templates | Create a template |
@@ -24,12 +26,15 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**create_webhook**](Client.md#create_webhook) | **POST** /webhooks | Create a webhook |
 | [**decrypt_pdf**](Client.md#decrypt_pdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF |
 | [**delete_account_email_action**](Client.md#delete_account_email_action) | **DELETE** /email_actions/{email_action_id} | Delete an account email action |
+| [**delete_account_slack_notification**](Client.md#delete_account_slack_notification) | **DELETE** /slack_notifications/{slack_notification_id} | Delete an account Slack notification |
 | [**delete_custom_file**](Client.md#delete_custom_file) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file |
 | [**delete_email_action**](Client.md#delete_email_action) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action |
 | [**delete_email_action_customization**](Client.md#delete_email_action_customization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization |
 | [**delete_email_domain**](Client.md#delete_email_domain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain |
 | [**delete_folder**](Client.md#delete_folder) | **DELETE** /folders/{folder_id} | Delete a folder |
 | [**delete_job**](Client.md#delete_job) | **DELETE** /jobs/{job_id} | Delete a job |
+| [**delete_slack_notification**](Client.md#delete_slack_notification) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id} | Delete a Slack notification |
+| [**delete_slack_notification_customization**](Client.md#delete_slack_notification_customization) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Reset an account Slack notification's customization |
 | [**delete_template**](Client.md#delete_template) | **DELETE** /templates/{template_id} | Delete a template |
 | [**delete_webhook**](Client.md#delete_webhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook |
 | [**encrypt_pdf**](Client.md#encrypt_pdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF |
@@ -40,6 +45,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**generate_submission_files**](Client.md#generate_submission_files) | **POST** /submissions/{submission_id}/generate_files | Generate more files |
 | [**generate_submission_preview**](Client.md#generate_submission_preview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF |
 | [**get_account_email_action**](Client.md#get_account_email_action) | **GET** /email_actions/{email_action_id} | Get an account email action |
+| [**get_account_slack_notification**](Client.md#get_account_slack_notification) | **GET** /slack_notifications/{slack_notification_id} | Get an account Slack notification |
 | [**get_combined_pdf**](Client.md#get_combined_pdf) | **GET** /combined_pdfs/{combined_pdf_id} | Get a combined PDF |
 | [**get_custom_file**](Client.md#get_custom_file) | **GET** /custom_files/{custom_file_id} | Get a custom file |
 | [**get_email_action**](Client.md#get_email_action) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action |
@@ -48,6 +54,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**get_job**](Client.md#get_job) | **GET** /jobs/{job_id} | Get a job |
 | [**get_presign_url**](Client.md#get_presign_url) | **GET** /uploads/presign | Get a presigned URL to upload a file |
 | [**get_signature_request**](Client.md#get_signature_request) | **GET** /signature_requests/{signature_request_id} | Get a signature request |
+| [**get_slack_notification**](Client.md#get_slack_notification) | **GET** /templates/{template_id}/slack_notifications/{slack_notification_id} | Get a Slack notification |
 | [**get_submission**](Client.md#get_submission) | **GET** /submissions/{submission_id} | Get a submission |
 | [**get_submission_batch**](Client.md#get_submission_batch) | **GET** /submissions/batches/{submission_batch_id} | Get a batch |
 | [**get_support_help**](Client.md#get_support_help) | **GET** /support/help/{support_help_id} | Get a help request |
@@ -62,12 +69,14 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**html_to_pdf**](Client.md#html_to_pdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF |
 | [**images_to_pdf**](Client.md#images_to_pdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF |
 | [**list_account_email_actions**](Client.md#list_account_email_actions) | **GET** /email_actions | List account email actions |
+| [**list_account_slack_notifications**](Client.md#list_account_slack_notifications) | **GET** /slack_notifications | List account Slack notifications |
 | [**list_combined_pdfs**](Client.md#list_combined_pdfs) | **GET** /combined_pdfs | List combined PDFs |
 | [**list_custom_files**](Client.md#list_custom_files) | **GET** /custom_files | List custom files |
 | [**list_email_actions**](Client.md#list_email_actions) | **GET** /templates/{template_id}/email_actions | List email actions |
 | [**list_email_domains**](Client.md#list_email_domains) | **GET** /email_domains | List email domains |
 | [**list_folders**](Client.md#list_folders) | **GET** /folders | List folders |
 | [**list_jobs**](Client.md#list_jobs) | **GET** /jobs | List jobs |
+| [**list_slack_notifications**](Client.md#list_slack_notifications) | **GET** /templates/{template_id}/slack_notifications | List Slack notifications |
 | [**list_submissions**](Client.md#list_submissions) | **GET** /submissions | List submissions |
 | [**list_support_tickets**](Client.md#list_support_tickets) | **GET** /support/tickets | List support tickets |
 | [**list_template_fields**](Client.md#list_template_fields) | **GET** /templates/{template_id}/fields | List a template's fields |
@@ -88,14 +97,19 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**restore_template_version**](Client.md#restore_template_version) | **POST** /templates/{template_id}/restore_version | Restore a template version |
 | [**rotate_pages**](Client.md#rotate_pages) | **POST** /jobs/rotate_pages | Rotate pages |
 | [**send_account_email_action_test_email**](Client.md#send_account_email_action_test_email) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action |
+| [**send_account_slack_notification_test_message**](Client.md#send_account_slack_notification_test_message) | **POST** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification |
 | [**send_email_action_test_email**](Client.md#send_email_action_test_email) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email |
+| [**send_slack_notification_test_message**](Client.md#send_slack_notification_test_message) | **POST** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message |
 | [**send_support_feedback**](Client.md#send_support_feedback) | **POST** /support/feedback | Send feedback |
 | [**split_pdf**](Client.md#split_pdf) | **POST** /jobs/split_pdf | Split a PDF |
 | [**test_authentication**](Client.md#test_authentication) | **GET** /authentication | Test authentication |
 | [**update_account_email_action**](Client.md#update_account_email_action) | **PUT** /email_actions/{email_action_id} | Update an account email action |
+| [**update_account_slack_notification**](Client.md#update_account_slack_notification) | **PUT** /slack_notifications/{slack_notification_id} | Update an account Slack notification |
 | [**update_email_action**](Client.md#update_email_action) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action |
 | [**update_email_action_customization**](Client.md#update_email_action_customization) | **PUT** /templates/{template_id}/email_actions/{email_action_id}/customization | Customize an account email action for a template |
 | [**update_signature_request**](Client.md#update_signature_request) | **PUT** /signature_requests/{signature_request_id} | Update a signature request |
+| [**update_slack_notification**](Client.md#update_slack_notification) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id} | Update a Slack notification |
+| [**update_slack_notification_customization**](Client.md#update_slack_notification_customization) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Customize an account Slack notification for a template |
 | [**update_template**](Client.md#update_template) | **PUT** /templates/{template_id} | Update a template |
 | [**update_template_document**](Client.md#update_template_document) | **PUT** /templates/{template_id}/document | Replace a template's document |
 | [**update_template_fields**](Client.md#update_template_fields) | **PUT** /templates/{template_id}/fields | Update a template's fields |
@@ -550,6 +564,80 @@ end
 ### Return type
 
 [**EmailAction**](EmailAction.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_account_slack_notification
+
+> <SlackNotification> create_account_slack_notification(body, opts)
+
+Create an account Slack notification
+
+Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+body = DocSpring::CreateAccountSlackNotificationRequest.new({webhook_url: 'webhook_url_example'}) # CreateAccountSlackNotificationRequest | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Create an account Slack notification
+  result = api_instance.create_account_slack_notification(body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->create_account_slack_notification: #{e}"
+end
+```
+
+#### Using the create_account_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> create_account_slack_notification_with_http_info(body, opts)
+
+```ruby
+begin
+  # Create an account Slack notification
+  data, status_code, headers = api_instance.create_account_slack_notification_with_http_info(body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->create_account_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | [**CreateAccountSlackNotificationRequest**](CreateAccountSlackNotificationRequest.md) | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -1076,6 +1164,82 @@ end
 ### Return type
 
 [**SignatureRequestToken**](SignatureRequestToken.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_slack_notification
+
+> <SlackNotification> create_slack_notification(template_id, body, opts)
+
+Create a Slack notification
+
+Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+body = DocSpring::CreateSlackNotificationRequest.new({webhook_url: 'webhook_url_example'}) # CreateSlackNotificationRequest | The Slack notification to create. Properties left out get their defaults.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Create a Slack notification
+  result = api_instance.create_slack_notification(template_id, body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->create_slack_notification: #{e}"
+end
+```
+
+#### Using the create_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> create_slack_notification_with_http_info(template_id, body, opts)
+
+```ruby
+begin
+  # Create a Slack notification
+  data, status_code, headers = api_instance.create_slack_notification_with_http_info(template_id, body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->create_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **body** | [**CreateSlackNotificationRequest**](CreateSlackNotificationRequest.md) | The Slack notification to create. Properties left out get their defaults. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -1621,6 +1785,80 @@ end
 - **Accept**: application/json
 
 
+## delete_account_slack_notification
+
+> <SlackNotification> delete_account_slack_notification(slack_notification_id, opts)
+
+Delete an account Slack notification
+
+Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+slack_notification_id = 'slack_notification_id_example' # String | The account Slack notification's ID.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Delete an account Slack notification
+  result = api_instance.delete_account_slack_notification(slack_notification_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_account_slack_notification: #{e}"
+end
+```
+
+#### Using the delete_account_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> delete_account_slack_notification_with_http_info(slack_notification_id, opts)
+
+```ruby
+begin
+  # Delete an account Slack notification
+  data, status_code, headers = api_instance.delete_account_slack_notification_with_http_info(slack_notification_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_account_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **slack_notification_id** | **String** | The account Slack notification's ID. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## delete_custom_file
 
 > <CustomFile> delete_custom_file(custom_file_id, opts)
@@ -2058,6 +2296,158 @@ end
 ### Return type
 
 [**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_slack_notification
+
+> <SlackNotification> delete_slack_notification(template_id, slack_notification_id, opts)
+
+Delete a Slack notification
+
+Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The Slack notification's ID.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Delete a Slack notification
+  result = api_instance.delete_slack_notification(template_id, slack_notification_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_slack_notification: #{e}"
+end
+```
+
+#### Using the delete_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> delete_slack_notification_with_http_info(template_id, slack_notification_id, opts)
+
+```ruby
+begin
+  # Delete a Slack notification
+  data, status_code, headers = api_instance.delete_slack_notification_with_http_info(template_id, slack_notification_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The Slack notification's ID. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_slack_notification_customization
+
+> <SlackNotification> delete_slack_notification_customization(template_id, slack_notification_id, opts)
+
+Reset an account Slack notification's customization
+
+Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The ID of one of your account's Slack notifications that posts for the template.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Reset an account Slack notification's customization
+  result = api_instance.delete_slack_notification_customization(template_id, slack_notification_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_slack_notification_customization: #{e}"
+end
+```
+
+#### Using the delete_slack_notification_customization_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> delete_slack_notification_customization_with_http_info(template_id, slack_notification_id, opts)
+
+```ruby
+begin
+  # Reset an account Slack notification's customization
+  data, status_code, headers = api_instance.delete_slack_notification_customization_with_http_info(template_id, slack_notification_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->delete_slack_notification_customization_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The ID of one of your account's Slack notifications that posts for the template. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -2817,6 +3207,76 @@ end
 - **Accept**: application/json
 
 
+## get_account_slack_notification
+
+> <SlackNotification> get_account_slack_notification(slack_notification_id)
+
+Get an account Slack notification
+
+Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+slack_notification_id = 'slack_notification_id_example' # String | The account Slack notification's ID.
+
+begin
+  # Get an account Slack notification
+  result = api_instance.get_account_slack_notification(slack_notification_id)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_account_slack_notification: #{e}"
+end
+```
+
+#### Using the get_account_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> get_account_slack_notification_with_http_info(slack_notification_id)
+
+```ruby
+begin
+  # Get an account Slack notification
+  data, status_code, headers = api_instance.get_account_slack_notification_with_http_info(slack_notification_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_account_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **slack_notification_id** | **String** | The account Slack notification's ID. |  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_combined_pdf
 
 > <CombinedPdf> get_combined_pdf(combined_pdf_id)
@@ -3365,6 +3825,78 @@ end
 ### Return type
 
 [**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_slack_notification
+
+> <SlackNotification> get_slack_notification(template_id, slack_notification_id)
+
+Get a Slack notification
+
+Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The Slack notification's ID.
+
+begin
+  # Get a Slack notification
+  result = api_instance.get_slack_notification(template_id, slack_notification_id)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_slack_notification: #{e}"
+end
+```
+
+#### Using the get_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> get_slack_notification_with_http_info(template_id, slack_notification_id)
+
+```ruby
+begin
+  # Get a Slack notification
+  data, status_code, headers = api_instance.get_slack_notification_with_http_info(template_id, slack_notification_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->get_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The Slack notification's ID. |  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -4406,6 +4938,80 @@ end
 - **Accept**: application/json
 
 
+## list_account_slack_notifications
+
+> <SlackNotificationList> list_account_slack_notifications(opts)
+
+List account Slack notifications
+
+Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+opts = {
+  limit: 56, # Integer | How many items to return (1-100, default 50).
+  cursor: 'cursor_example' # String | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+}
+
+begin
+  # List account Slack notifications
+  result = api_instance.list_account_slack_notifications(opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_account_slack_notifications: #{e}"
+end
+```
+
+#### Using the list_account_slack_notifications_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotificationList>, Integer, Hash)> list_account_slack_notifications_with_http_info(opts)
+
+```ruby
+begin
+  # List account Slack notifications
+  data, status_code, headers = api_instance.list_account_slack_notifications_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotificationList>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_account_slack_notifications_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **limit** | **Integer** | How many items to return (1-100, default 50). | [optional][default to 50] |
+| **cursor** | **String** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_combined_pdfs
 
 > <CombinedPdfList> list_combined_pdfs(opts)
@@ -4845,6 +5451,82 @@ end
 ### Return type
 
 [**JobList**](JobList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_slack_notifications
+
+> <SlackNotificationList> list_slack_notifications(template_id, opts)
+
+List Slack notifications
+
+Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+opts = {
+  limit: 56, # Integer | How many items to return (1-100, default 50).
+  cursor: 'cursor_example' # String | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+}
+
+begin
+  # List Slack notifications
+  result = api_instance.list_slack_notifications(template_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_slack_notifications: #{e}"
+end
+```
+
+#### Using the list_slack_notifications_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotificationList>, Integer, Hash)> list_slack_notifications_with_http_info(template_id, opts)
+
+```ruby
+begin
+  # List Slack notifications
+  data, status_code, headers = api_instance.list_slack_notifications_with_http_info(template_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotificationList>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->list_slack_notifications_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **limit** | **Integer** | How many items to return (1-100, default 50). | [optional][default to 50] |
+| **cursor** | **String** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
 
 ### Authorization
 
@@ -6410,6 +7092,80 @@ end
 - **Accept**: application/json
 
 
+## send_account_slack_notification_test_message
+
+> <SlackNotificationTestMessage> send_account_slack_notification_test_message(slack_notification_id, opts)
+
+Send a test message for an account Slack notification
+
+Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+slack_notification_id = 'slack_notification_id_example' # String | The account Slack notification's ID.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Send a test message for an account Slack notification
+  result = api_instance.send_account_slack_notification_test_message(slack_notification_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->send_account_slack_notification_test_message: #{e}"
+end
+```
+
+#### Using the send_account_slack_notification_test_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotificationTestMessage>, Integer, Hash)> send_account_slack_notification_test_message_with_http_info(slack_notification_id, opts)
+
+```ruby
+begin
+  # Send a test message for an account Slack notification
+  data, status_code, headers = api_instance.send_account_slack_notification_test_message_with_http_info(slack_notification_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotificationTestMessage>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->send_account_slack_notification_test_message_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **slack_notification_id** | **String** | The account Slack notification's ID. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## send_email_action_test_email
 
 > <EmailActionTestEmail> send_email_action_test_email(template_id, email_action_id, opts)
@@ -6475,6 +7231,82 @@ end
 ### Return type
 
 [**EmailActionTestEmail**](EmailActionTestEmail.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## send_slack_notification_test_message
+
+> <SlackNotificationTestMessage> send_slack_notification_test_message(template_id, slack_notification_id, opts)
+
+Send a test Slack message
+
+Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The Slack notification's ID.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Send a test Slack message
+  result = api_instance.send_slack_notification_test_message(template_id, slack_notification_id, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->send_slack_notification_test_message: #{e}"
+end
+```
+
+#### Using the send_slack_notification_test_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotificationTestMessage>, Integer, Hash)> send_slack_notification_test_message_with_http_info(template_id, slack_notification_id, opts)
+
+```ruby
+begin
+  # Send a test Slack message
+  data, status_code, headers = api_instance.send_slack_notification_test_message_with_http_info(template_id, slack_notification_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotificationTestMessage>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->send_slack_notification_test_message_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The Slack notification's ID. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
 
 ### Authorization
 
@@ -6779,6 +7611,82 @@ end
 - **Accept**: application/json
 
 
+## update_account_slack_notification
+
+> <SlackNotification> update_account_slack_notification(slack_notification_id, body, opts)
+
+Update an account Slack notification
+
+Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+slack_notification_id = 'slack_notification_id_example' # String | The account Slack notification's ID.
+body = DocSpring::UpdateAccountSlackNotificationRequest.new # UpdateAccountSlackNotificationRequest | The settings to change. Properties left out keep their values.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Update an account Slack notification
+  result = api_instance.update_account_slack_notification(slack_notification_id, body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_account_slack_notification: #{e}"
+end
+```
+
+#### Using the update_account_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> update_account_slack_notification_with_http_info(slack_notification_id, body, opts)
+
+```ruby
+begin
+  # Update an account Slack notification
+  data, status_code, headers = api_instance.update_account_slack_notification_with_http_info(slack_notification_id, body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_account_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **slack_notification_id** | **String** | The account Slack notification's ID. |  |
+| **body** | [**UpdateAccountSlackNotificationRequest**](UpdateAccountSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## update_email_action
 
 > <EmailAction> update_email_action(template_id, email_action_id, body, opts)
@@ -7000,6 +7908,162 @@ end
 ### Return type
 
 [**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_slack_notification
+
+> <SlackNotification> update_slack_notification(template_id, slack_notification_id, body, opts)
+
+Update a Slack notification
+
+Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The Slack notification's ID.
+body = DocSpring::UpdateSlackNotificationRequest.new # UpdateSlackNotificationRequest | The settings to change. Properties left out keep their values.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Update a Slack notification
+  result = api_instance.update_slack_notification(template_id, slack_notification_id, body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_slack_notification: #{e}"
+end
+```
+
+#### Using the update_slack_notification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> update_slack_notification_with_http_info(template_id, slack_notification_id, body, opts)
+
+```ruby
+begin
+  # Update a Slack notification
+  data, status_code, headers = api_instance.update_slack_notification_with_http_info(template_id, slack_notification_id, body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_slack_notification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The Slack notification's ID. |  |
+| **body** | [**UpdateSlackNotificationRequest**](UpdateSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_slack_notification_customization
+
+> <SlackNotification> update_slack_notification_customization(template_id, slack_notification_id, body, opts)
+
+Customize an account Slack notification for a template
+
+Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'docspring'
+# setup authorization
+DocSpring.configure do |config|
+  # Configure HTTP basic authorization: api_token_basic
+  config.username = 'YOUR USERNAME'
+  config.password = 'YOUR PASSWORD'
+end
+
+api_instance = DocSpring::Client.new
+template_id = 'template_id_example' # String | The template's ID.
+slack_notification_id = 'slack_notification_id_example' # String | The ID of one of your account's Slack notifications that posts for the template.
+body = DocSpring::UpdateSlackNotificationCustomizationRequest.new # UpdateSlackNotificationCustomizationRequest | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+}
+
+begin
+  # Customize an account Slack notification for a template
+  result = api_instance.update_slack_notification_customization(template_id, slack_notification_id, body, opts)
+  p result
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_slack_notification_customization: #{e}"
+end
+```
+
+#### Using the update_slack_notification_customization_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SlackNotification>, Integer, Hash)> update_slack_notification_customization_with_http_info(template_id, slack_notification_id, body, opts)
+
+```ruby
+begin
+  # Customize an account Slack notification for a template
+  data, status_code, headers = api_instance.update_slack_notification_customization_with_http_info(template_id, slack_notification_id, body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SlackNotification>
+rescue DocSpring::ApiError => e
+  puts "Error when calling Client->update_slack_notification_customization_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **template_id** | **String** | The template's ID. |  |
+| **slack_notification_id** | **String** | The ID of one of your account's Slack notifications that posts for the template. |  |
+| **body** | [**UpdateSlackNotificationCustomizationRequest**](UpdateSlackNotificationCustomizationRequest.md) | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts. |  |
+| **idempotency_key** | **String** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 

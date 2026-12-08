@@ -14,27 +14,33 @@ require 'date'
 require 'time'
 
 module DocSpring
-  # An upload of a PDF to your storage, such as an S3 bucket, or an email action's email.
+  # An upload of a PDF to your storage, such as an S3 bucket, an email action's email, or a Slack notification's message.
   class SubmissionAction < ApiModelBase
-    # The upload's ID.
+    # The ID of the upload, email or Slack message.
     attr_accessor :id
 
     # The ID of the account integration it used.
     attr_accessor :integration_id
 
-    # The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.
+    # The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.
     attr_accessor :email_action_id
 
-    # `pending` until the upload or email has run, then `processed`. `failed`: your storage or the email service rejected it. `error`: it failed in DocSpring.
+    # The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.
+    attr_accessor :slack_notification_id
+
+    # The event a Slack notification posted the message for, such as `submission.processed` or `signature_request.completed`. Null for an upload or an email.
+    attr_accessor :event
+
+    # `pending` until the upload, email or Slack message has run, then `processed`. `failed`: your storage, the email service or Slack rejected it. `error`: it failed in DocSpring.
     attr_accessor :state
 
-    # The kind of storage, such as `aws_s3_upload` for an S3 bucket, or `email` for an email action's email.
+    # The kind of storage, such as `aws_s3_upload` for an S3 bucket, `email` for an email action's email, or `slack_webhook` for a Slack notification's message.
     attr_accessor :action_type
 
-    # Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.
+    # Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the `message` that was posted and Slack's `response_code`, or `response_code` and `response_body` when Slack refused it, or only `skipped` when the Slack notification was deleted or turned off before the message was posted. The `message` is null when the submission's data is left out.
     attr_accessor :result_data
 
-    # Why the upload failed, when `state` is `failed` or `error`.
+    # Why the upload, email or Slack message failed, when `state` is `failed` or `error`, or why a Slack message was skipped.
     attr_accessor :error_message
 
     class EnumAttributeValidator
@@ -65,6 +71,8 @@ module DocSpring
         :'id' => :'id',
         :'integration_id' => :'integration_id',
         :'email_action_id' => :'email_action_id',
+        :'slack_notification_id' => :'slack_notification_id',
+        :'event' => :'event',
         :'state' => :'state',
         :'action_type' => :'action_type',
         :'result_data' => :'result_data',
@@ -88,6 +96,8 @@ module DocSpring
         :'id' => :'String',
         :'integration_id' => :'String',
         :'email_action_id' => :'String',
+        :'slack_notification_id' => :'String',
+        :'event' => :'String',
         :'state' => :'SubmissionActionState',
         :'action_type' => :'SubmissionActionType',
         :'result_data' => :'Hash<String, Object>',
@@ -100,6 +110,8 @@ module DocSpring
       Set.new([
         :'integration_id',
         :'email_action_id',
+        :'slack_notification_id',
+        :'event',
         :'error_message'
       ])
     end
@@ -146,6 +158,18 @@ module DocSpring
         self.email_action_id = attributes[:'email_action_id']
       else
         self.email_action_id = nil
+      end
+
+      if attributes.key?(:'slack_notification_id')
+        self.slack_notification_id = attributes[:'slack_notification_id']
+      else
+        self.slack_notification_id = nil
+      end
+
+      if attributes.key?(:'event')
+        self.event = attributes[:'event']
+      else
+        self.event = nil
       end
 
       if attributes.key?(:'state')
@@ -258,6 +282,8 @@ module DocSpring
           id == o.id &&
           integration_id == o.integration_id &&
           email_action_id == o.email_action_id &&
+          slack_notification_id == o.slack_notification_id &&
+          event == o.event &&
           state == o.state &&
           action_type == o.action_type &&
           result_data == o.result_data &&
@@ -273,7 +299,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, integration_id, email_action_id, state, action_type, result_data, error_message].hash
+      [id, integration_id, email_action_id, slack_notification_id, event, state, action_type, result_data, error_message].hash
     end
 
     # Builds the object from hash

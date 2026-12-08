@@ -130,9 +130,6 @@ module DocSpring
     # Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.
     attr_accessor :form_sections_in_order
 
-    # A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set.
-    attr_accessor :slack_webhook_url
-
     # The default style of the template's fields. Setting it replaces the whole object.
     attr_accessor :defaults
 
@@ -274,7 +271,6 @@ module DocSpring
         :'success_message' => :'success_message',
         :'show_fill_again_button' => :'show_fill_again_button',
         :'form_sections_in_order' => :'form_sections_in_order',
-        :'slack_webhook_url' => :'slack_webhook_url',
         :'defaults' => :'defaults',
         :'field_dependencies' => :'field_dependencies',
         :'signer_roles' => :'signer_roles',
@@ -355,7 +351,6 @@ module DocSpring
         :'success_message' => :'String',
         :'show_fill_again_button' => :'Boolean',
         :'form_sections_in_order' => :'Boolean',
-        :'slack_webhook_url' => :'String',
         :'defaults' => :'TemplateDefaultsInput',
         :'field_dependencies' => :'Array<TemplateFieldDependencyInput>',
         :'signer_roles' => :'Array<TemplateSignerRoleInput>',
@@ -399,7 +394,6 @@ module DocSpring
         :'signature_request_signing_url',
         :'success_title',
         :'success_message',
-        :'slack_webhook_url',
         :'predefined_fields_sample_data',
         :'html',
         :'scss',
@@ -592,10 +586,6 @@ module DocSpring
 
       if attributes.key?(:'form_sections_in_order')
         self.form_sections_in_order = attributes[:'form_sections_in_order']
-      end
-
-      if attributes.key?(:'slack_webhook_url')
-        self.slack_webhook_url = attributes[:'slack_webhook_url']
       end
 
       if attributes.key?(:'defaults')
@@ -798,7 +788,6 @@ module DocSpring
           success_message == o.success_message &&
           show_fill_again_button == o.show_fill_again_button &&
           form_sections_in_order == o.form_sections_in_order &&
-          slack_webhook_url == o.slack_webhook_url &&
           defaults == o.defaults &&
           field_dependencies == o.field_dependencies &&
           signer_roles == o.signer_roles &&
@@ -836,7 +825,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, template_type, output_format, parent_folder_id, locked, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, slack_webhook_url, defaults, field_dependencies, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, sync_fields, cache_id, document_url, document_base64, filename, detect_fields, field_source, field_naming, field_logic, include_office_use_fields].hash
+      [name, description, template_type, output_format, parent_folder_id, locked, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, defaults, field_dependencies, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, sync_fields, cache_id, document_url, document_base64, filename, detect_fields, field_source, field_naming, field_logic, include_office_use_fields].hash
     end
 
     # Builds the object from hash

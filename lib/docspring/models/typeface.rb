@@ -31,10 +31,10 @@ module DocSpring
     QUESTRIAL = "Questrial".freeze
     TIMES_NEW_ROMAN = "Times New Roman".freeze
     DANCING_SCRIPT = "Dancing Script".freeze
-    LOVTONY_SCRIPT = "Lovtony Script".freeze
+    MRS_SAINT_DELAFIELD = "Mrs Saint Delafield".freeze
 
     def self.all_vars
-      @all_vars ||= [INCONSOLATA, ROBOTO_MONO, UBUNTU_MONO, MENLO, COURIER, HELVETICA, ARIAL, CALIBRI, OPEN_SANS, ROBOTO, LATO, POPPINS, PUBLIC_SANS, QUESTRIAL, TIMES_NEW_ROMAN, DANCING_SCRIPT, LOVTONY_SCRIPT].freeze
+      @all_vars ||= [INCONSOLATA, ROBOTO_MONO, UBUNTU_MONO, MENLO, COURIER, HELVETICA, ARIAL, CALIBRI, OPEN_SANS, ROBOTO, LATO, POPPINS, PUBLIC_SANS, QUESTRIAL, TIMES_NEW_ROMAN, DANCING_SCRIPT, MRS_SAINT_DELAFIELD].freeze
     end
 
     # Builds the enum from string

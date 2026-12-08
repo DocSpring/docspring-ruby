@@ -1,3 +1,18 @@
+### 4.9.0 [December 8, 2026]
+
+- New: Slack notifications, which post to a Slack channel when a submission fails, a document is generated or someone
+  signs. `list_account_slack_notifications`, `create_account_slack_notification`, `get_account_slack_notification`,
+  `update_account_slack_notification` and `delete_account_slack_notification` manage the account's, which post for
+  every template or for the templates and folders they list. `list_slack_notifications`, `create_slack_notification`,
+  `get_slack_notification`, `update_slack_notification` and `delete_slack_notification` manage one template's, and
+  `update_slack_notification_customization` and `delete_slack_notification_customization` turn an account
+  notification off or change its settings for that template only. `send_account_slack_notification_test_message` and
+  `send_slack_notification_test_message` post a test message. A notification's webhook URL is never returned. See
+  [Slack notifications](https://docspring.com/docs/template-editor/slack-notifications/).
+- **BREAKING CHANGE**: `Template` no longer has `slack_webhook_url` or `has_slack_webhook_url`, and create_template
+  and update_template don't take `slack_webhook_url`. Slack notifications replace it: each template's URL is now one
+  of your account's Slack notifications, posting the same message.
+
 ### 4.8.0 [December 4, 2026]
 
 - New: the PDF tools, which run on files you send, with no template. `split_pdf`, `extract_pages`,
@@ -343,6 +358,8 @@
   going on each page: its image, its fields and AI naming) and `field_logic_status` (the AI logic step that runs once
   every page's fields are done, and can still rename fields and add rules). Field setup is finished when
   `document.state` is `processed` and `field_logic_status` isn't `pending` or `processing`.
+- Templates: `alignment` can be `justify`, in a template's `defaults` and in `add_fields`: each line of a text
+  field's paragraphs stretches to the width of the field, except the last.
 
 ### 3.5.0 [October 18, 2026]
 

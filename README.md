@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Ruby code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.8.0. Requires Ruby >= 2.7.
+Version 4.9.0. Requires Ruby >= 2.7.
 
 ## Install and configure
 
@@ -96,6 +96,7 @@ Ruby code for every method.
 | [`compress_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#compress_pdf) | Compress a PDF |
 | [`copy_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#copy_template) | Copy a template |
 | [`create_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_account_email_action) | Create an account email action |
+| [`create_account_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_account_slack_notification) | Create an account Slack notification |
 | [`create_combined_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_combined_pdf) | Combine PDFs |
 | [`create_custom_file_from_upload`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_custom_file_from_upload) | Create a custom file from an upload |
 | [`create_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_email_action) | Create an email action |
@@ -103,6 +104,7 @@ Ruby code for every method.
 | [`create_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_folder) | Create a folder |
 | [`create_signature_request_event`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_signature_request_event) | Record a signature request event |
 | [`create_signature_request_token`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_signature_request_token) | Create a signature request token |
+| [`create_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_slack_notification) | Create a Slack notification |
 | [`create_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission) | Generate a PDF |
 | [`create_submission_batch`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission_batch) | Generate PDFs in a batch |
 | [`create_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_template) | Create a template |
@@ -110,12 +112,15 @@ Ruby code for every method.
 | [`create_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_webhook) | Create a webhook |
 | [`decrypt_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#decrypt_pdf) | Decrypt a PDF |
 | [`delete_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_account_email_action) | Delete an account email action |
+| [`delete_account_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_account_slack_notification) | Delete an account Slack notification |
 | [`delete_custom_file`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_custom_file) | Delete a custom file |
 | [`delete_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_action) | Delete an email action |
 | [`delete_email_action_customization`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_action_customization) | Reset an account email action's customization |
 | [`delete_email_domain`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_email_domain) | Remove an email domain |
 | [`delete_folder`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_folder) | Delete a folder |
 | [`delete_job`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_job) | Delete a job |
+| [`delete_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_slack_notification) | Delete a Slack notification |
+| [`delete_slack_notification_customization`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_slack_notification_customization) | Reset an account Slack notification's customization |
 | [`delete_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_template) | Delete a template |
 | [`delete_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#delete_webhook) | Delete a webhook |
 | [`encrypt_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#encrypt_pdf) | Encrypt a PDF |
@@ -126,6 +131,7 @@ Ruby code for every method.
 | [`generate_submission_files`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#generate_submission_files) | Generate more files |
 | [`generate_submission_preview`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#generate_submission_preview) | Generate a preview PDF |
 | [`get_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_account_email_action) | Get an account email action |
+| [`get_account_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_account_slack_notification) | Get an account Slack notification |
 | [`get_combined_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_combined_pdf) | Get a combined PDF |
 | [`get_custom_file`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_custom_file) | Get a custom file |
 | [`get_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_email_action) | Get an email action |
@@ -134,6 +140,7 @@ Ruby code for every method.
 | [`get_job`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_job) | Get a job |
 | [`get_presign_url`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_presign_url) | Get a presigned URL to upload a file |
 | [`get_signature_request`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_signature_request) | Get a signature request |
+| [`get_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_slack_notification) | Get a Slack notification |
 | [`get_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_submission) | Get a submission |
 | [`get_submission_batch`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_submission_batch) | Get a batch |
 | [`get_support_help`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#get_support_help) | Get a help request |
@@ -148,12 +155,14 @@ Ruby code for every method.
 | [`html_to_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#html_to_pdf) | Convert HTML to a PDF |
 | [`images_to_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#images_to_pdf) | Convert images to a PDF |
 | [`list_account_email_actions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_account_email_actions) | List account email actions |
+| [`list_account_slack_notifications`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_account_slack_notifications) | List account Slack notifications |
 | [`list_combined_pdfs`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_combined_pdfs) | List combined PDFs |
 | [`list_custom_files`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_custom_files) | List custom files |
 | [`list_email_actions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_email_actions) | List email actions |
 | [`list_email_domains`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_email_domains) | List email domains |
 | [`list_folders`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_folders) | List folders |
 | [`list_jobs`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_jobs) | List jobs |
+| [`list_slack_notifications`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_slack_notifications) | List Slack notifications |
 | [`list_submissions`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_submissions) | List submissions |
 | [`list_support_tickets`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_support_tickets) | List support tickets |
 | [`list_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#list_template_fields) | List a template's fields |
@@ -174,14 +183,19 @@ Ruby code for every method.
 | [`restore_template_version`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#restore_template_version) | Restore a template version |
 | [`rotate_pages`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#rotate_pages) | Rotate pages |
 | [`send_account_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_account_email_action_test_email) | Send a test email for an account email action |
+| [`send_account_slack_notification_test_message`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_account_slack_notification_test_message) | Send a test message for an account Slack notification |
 | [`send_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_email_action_test_email) | Send a test email |
+| [`send_slack_notification_test_message`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_slack_notification_test_message) | Send a test Slack message |
 | [`send_support_feedback`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_support_feedback) | Send feedback |
 | [`split_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#split_pdf) | Split a PDF |
 | [`test_authentication`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#test_authentication) | Test authentication |
 | [`update_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_account_email_action) | Update an account email action |
+| [`update_account_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_account_slack_notification) | Update an account Slack notification |
 | [`update_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_email_action) | Update an email action |
 | [`update_email_action_customization`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_email_action_customization) | Customize an account email action for a template |
 | [`update_signature_request`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_signature_request) | Update a signature request |
+| [`update_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_slack_notification) | Update a Slack notification |
+| [`update_slack_notification_customization`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_slack_notification_customization) | Customize an account Slack notification for a template |
 | [`update_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_template) | Update a template |
 | [`update_template_document`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_template_document) | Replace a template's document |
 | [`update_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#update_template_fields) | Update a template's fields |

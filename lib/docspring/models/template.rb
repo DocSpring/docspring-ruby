@@ -163,9 +163,6 @@ module DocSpring
     # Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.
     attr_accessor :form_sections_in_order
 
-    # Whether `slack_webhook_url` is set.
-    attr_accessor :has_slack_webhook_url
-
     # Who last changed the draft: a user in your account, an API token, or someone using the embedded template editor. Null if no change has been recorded.
     attr_accessor :last_changed_by
 
@@ -302,7 +299,6 @@ module DocSpring
         :'success_message' => :'success_message',
         :'show_fill_again_button' => :'show_fill_again_button',
         :'form_sections_in_order' => :'form_sections_in_order',
-        :'has_slack_webhook_url' => :'has_slack_webhook_url',
         :'last_changed_by' => :'last_changed_by',
         :'defaults' => :'defaults',
         :'field_dependencies' => :'field_dependencies',
@@ -389,7 +385,6 @@ module DocSpring
         :'success_message' => :'String',
         :'show_fill_again_button' => :'Boolean',
         :'form_sections_in_order' => :'Boolean',
-        :'has_slack_webhook_url' => :'Boolean',
         :'last_changed_by' => :'TemplateActor',
         :'defaults' => :'TemplateDefaults',
         :'field_dependencies' => :'Array<TemplateFieldDependency>',
@@ -774,12 +769,6 @@ module DocSpring
         self.form_sections_in_order = nil
       end
 
-      if attributes.key?(:'has_slack_webhook_url')
-        self.has_slack_webhook_url = attributes[:'has_slack_webhook_url']
-      else
-        self.has_slack_webhook_url = nil
-      end
-
       if attributes.key?(:'last_changed_by')
         self.last_changed_by = attributes[:'last_changed_by']
       else
@@ -1054,10 +1043,6 @@ module DocSpring
         invalid_properties.push('invalid value for "form_sections_in_order", form_sections_in_order cannot be nil.')
       end
 
-      if @has_slack_webhook_url.nil?
-        invalid_properties.push('invalid value for "has_slack_webhook_url", has_slack_webhook_url cannot be nil.')
-      end
-
       if @defaults.nil?
         invalid_properties.push('invalid value for "defaults", defaults cannot be nil.')
       end
@@ -1132,7 +1117,6 @@ module DocSpring
       return false if @signature_request_notification_emails.nil?
       return false if @show_fill_again_button.nil?
       return false if @form_sections_in_order.nil?
-      return false if @has_slack_webhook_url.nil?
       return false if @defaults.nil?
       return false if @field_dependencies.nil?
       return false if @field_groups.nil?
@@ -1456,16 +1440,6 @@ module DocSpring
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] has_slack_webhook_url Value to be assigned
-    def has_slack_webhook_url=(has_slack_webhook_url)
-      if has_slack_webhook_url.nil?
-        fail ArgumentError, 'has_slack_webhook_url cannot be nil'
-      end
-
-      @has_slack_webhook_url = has_slack_webhook_url
-    end
-
-    # Custom attribute writer method with validation
     # @param [Object] defaults Value to be assigned
     def defaults=(defaults)
       if defaults.nil?
@@ -1609,7 +1583,6 @@ module DocSpring
           success_message == o.success_message &&
           show_fill_again_button == o.show_fill_again_button &&
           form_sections_in_order == o.form_sections_in_order &&
-          has_slack_webhook_url == o.has_slack_webhook_url &&
           last_changed_by == o.last_changed_by &&
           defaults == o.defaults &&
           field_dependencies == o.field_dependencies &&
@@ -1642,7 +1615,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, template_type, output_format, ready, document, parent_folder_id, path, latest_version, version_published_at, locked, last_changed_at, created_at, updated_at, page_list, version, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, has_encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, has_slack_webhook_url, last_changed_by, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, embed_edit_token, versions, override_account_expiry].hash
+      [id, name, description, template_type, output_format, ready, document, parent_folder_id, path, latest_version, version_published_at, locked, last_changed_at, created_at, updated_at, page_list, version, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, has_encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, last_changed_by, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, embed_edit_token, versions, override_account_expiry].hash
     end
 
     # Builds the object from hash
