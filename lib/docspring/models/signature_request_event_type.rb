@@ -23,9 +23,13 @@ module DocSpring
     ALL_COMPLETED = "all_completed".freeze
     EMAIL_BOUNCED = "email_bounced".freeze
     EMAIL_MARKED_AS_SPAM = "email_marked_as_spam".freeze
+    ADOPTED_SIGNATURE = "adopted_signature".freeze
+    ACCESS_CODE_VERIFIED = "access_code_verified".freeze
+    ACCESS_CODE_FAILED = "access_code_failed".freeze
+    SIGNER_CHANGED = "signer_changed".freeze
 
     def self.all_vars
-      @all_vars ||= [SEND_REQUEST, VIEW_REQUEST, ACCEPTED_TERMS, DECLINE_REQUEST, SIGN_REQUEST, ALL_COMPLETED, EMAIL_BOUNCED, EMAIL_MARKED_AS_SPAM].freeze
+      @all_vars ||= [SEND_REQUEST, VIEW_REQUEST, ACCEPTED_TERMS, DECLINE_REQUEST, SIGN_REQUEST, ALL_COMPLETED, EMAIL_BOUNCED, EMAIL_MARKED_AS_SPAM, ADOPTED_SIGNATURE, ACCESS_CODE_VERIFIED, ACCESS_CODE_FAILED, SIGNER_CHANGED].freeze
     end
 
     # Builds the enum from string

@@ -19,9 +19,10 @@ module DocSpring
     HTML = "html".freeze
     DOCX = "docx".freeze
     PAGE_DESIGNER = "page_designer".freeze
+    XFA_FORM = "xfa_form".freeze
 
     def self.all_vars
-      @all_vars ||= [PDF, HTML, DOCX, PAGE_DESIGNER].freeze
+      @all_vars ||= [PDF, HTML, DOCX, PAGE_DESIGNER, XFA_FORM].freeze
     end
 
     # Builds the enum from string

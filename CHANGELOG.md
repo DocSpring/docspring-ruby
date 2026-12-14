@@ -1,3 +1,30 @@
+### 4.10.0 [December 14, 2026]
+
+- Fix: a `Field`'s `shape_border_color` can be null. A shape whose border was cleared in the template editor, which is
+  drawn with no border, was listed with the default blue border color (`4A90E2`). update_template_fields,
+  add_template_fields and a submission's field_overrides (create_submission, create_submission_batch) take null to
+  clear it.
+- New: XFA Forms, templates for XFA forms (Adobe LiveCycle and AEM forms, such as IRCC's and USCIS's), filled as Adobe
+  Acrobat Reader fills them. `template_type` can be `xfa_form`, in `Template`, `Submission` and create_template.
+  A PDF holding a dynamic XFA form makes an XFA Form with upload_template or create_template, whichever
+  `template_type` you send; create_template makes one from a static XFA form when `template_type` is `xfa_form`. A template's `document.state` can be
+  `not_xfa_form` (an XFA Form's PDF has no XFA form) or `unreadable_xfa_form` (its XFA form is incomplete or damaged).
+- New: `cancel_submission` cancels a submission's signature requests before everyone has signed, with an optional
+  `reason` that the signers' email shows. The submission's `state` becomes `cancelled`, and `Submission` has
+  `cancelled_at` and `cancellation_reason`. Nothing is deleted, and a `submission.cancelled` webhook event is sent to
+  webhooks that subscribe to it.
+- New: `send_signature_request` emails a signer their signing link again, with a new link, at most once every 10
+  minutes (a 429 with the new `sent_recently` error code before that). `update_signature_request` takes `name` and
+  `email` until the signer has signed: after a change of address the old links stop working.
+- New: signer access codes. A signature request takes `access_code` (in create_submission and
+  update_signature_request), a code that the signing page asks the signer for before it shows the document. You give
+  it to them yourself, and `SignatureRequest` has `access_code_required`.
+- New: `Template` has `single_use`, whether it's a document sent for signature once (outside the templates list and
+  your plan's templates), and `signature_request_disclosure_url`, your own electronic records and signatures
+  disclosure for the signing page to link to. create_template and update_template take both.
+- Changed: `editable` on a signature or initials field leaves an empty PDF signature field where there's no
+  signature, so the person who gets an editable PDF can sign it in their PDF reader.
+
 ### 4.9.0 [December 8, 2026]
 
 - New: Slack notifications, which post to a Slack channel when a submission fails, a document is generated or someone

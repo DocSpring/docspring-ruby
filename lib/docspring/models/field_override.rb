@@ -163,7 +163,7 @@ module DocSpring
     # The width of a shape's border, in points, a whole number.
     attr_accessor :shape_border_width
 
-    # The color of a shape's border, as 6 hex digits without `#`.
+    # The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color.
     attr_accessor :shape_border_color
 
     # The color a shape is filled with, as 6 hex digits without `#`. Null for no fill.
@@ -414,6 +414,7 @@ module DocSpring
         :'max_length',
         :'color',
         :'background_color',
+        :'shape_border_color',
         :'shape_fill_color',
         :'check_color',
         :'qrcode_color',

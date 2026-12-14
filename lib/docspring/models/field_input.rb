@@ -28,7 +28,7 @@ module DocSpring
     # The field prints fixed content, its `default`, instead of a value from submission data, and it's left out of the template's data schema and forms. Static check marks and shapes always print unless `hidden`, and a static number field's `default` can be a formula. Shared by every field with the same `name`.
     attr_accessor :static
 
-    # Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
+    # Text and check display, and signature and initials fields: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown, and a signature or initials field without a signature becomes an empty signature field). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
     attr_accessor :editable
 
     # The value used when a submission leaves the field out, and the value forms are pre-filled with. A required field still needs a value in each submission. An image field's default is an image URL, a number field's can be a formula, and a static field's is the content it prints. Shared by every field with the same `name`.
@@ -214,7 +214,7 @@ module DocSpring
     # Shape display only: the width of the shape's border, in points.
     attr_accessor :shape_border_width
 
-    # Shape display only: the shape's border color, as a hex code. Null draws no border.
+    # Shape display only: the shape's border color, as a hex code. Null: a shape with a fill color has no border.
     attr_accessor :shape_border_color
 
     # Shape display only: the name of a data field whose value, a hex code, sets the border color for each submission. That field is added to the template's data schema, with `shape_border_color` as its default.
@@ -564,6 +564,7 @@ module DocSpring
         :'color_field_name',
         :'background_color',
         :'background_color_field_name',
+        :'shape_border_color',
         :'shape_border_color_field_name',
         :'shape_fill_color',
         :'shape_fill_color_field_name',

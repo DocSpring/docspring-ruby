@@ -24,9 +24,11 @@ module DocSpring
     DOWNLOAD_FAILED = "download_failed".freeze
     CONVERTING = "converting".freeze
     CONVERSION_FAILED = "conversion_failed".freeze
+    NOT_XFA_FORM = "not_xfa_form".freeze
+    UNREADABLE_XFA_FORM = "unreadable_xfa_form".freeze
 
     def self.all_vars
-      @all_vars ||= [PENDING, PROCESSED, PASSWORD_REQUIRED, MALFORMED_PDF, UNKNOWN_ERROR, DOWNLOADING, DOWNLOAD_FAILED, CONVERTING, CONVERSION_FAILED].freeze
+      @all_vars ||= [PENDING, PROCESSED, PASSWORD_REQUIRED, MALFORMED_PDF, UNKNOWN_ERROR, DOWNLOADING, DOWNLOAD_FAILED, CONVERTING, CONVERSION_FAILED, NOT_XFA_FORM, UNREADABLE_XFA_FORM].freeze
     end
 
     # Builds the enum from string

@@ -496,7 +496,10 @@
                     "minimum": 1
                   },
                   "shape_border_color": {
-                    "type": "string",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
                     "pattern": "^[A-Fa-f0-9]{6}$",
                     "x-pattern-message": "must be a 6-digit hex color without #, like FF0000"
                   },
@@ -851,6 +854,25 @@
                 },
                 "additionalProperties": false
               }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "cancelSubmission": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1000
             }
           },
           "additionalProperties": false
@@ -1966,6 +1988,14 @@
                       "null"
                     ]
                   },
+                  "access_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 4,
+                    "maxLength": 64
+                  },
                   "ignore_unknown_fields": {
                     "type": "boolean"
                   },
@@ -2205,7 +2235,8 @@
                 "pdf",
                 "html",
                 "docx",
-                "page_designer"
+                "page_designer",
+                "xfa_form"
               ]
             },
             "output_format": {
@@ -2318,6 +2349,13 @@
                 "string",
                 "null"
               ]
+            },
+            "signature_request_disclosure_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
             },
             "signature_request_email_attachments": {
               "type": [
@@ -2891,6 +2929,9 @@
             "override_account_expiry": {
               "type": "boolean"
             },
+            "single_use": {
+              "type": "boolean"
+            },
             "sync_fields": {
               "type": "boolean"
             },
@@ -3026,6 +3067,7 @@
                   "submission.created",
                   "submission.updated",
                   "submission.expired",
+                  "submission.cancelled",
                   "signature_request.updated",
                   "combined_pdf.expired",
                   "job.expired",
@@ -4238,7 +4280,8 @@
               "account_suspended",
               "license_revoked",
               "accidental",
-              "declined"
+              "declined",
+              "cancelled"
             ]
           }
         },
@@ -4370,7 +4413,8 @@
               "account_suspended",
               "license_revoked",
               "accidental",
-              "declined"
+              "declined",
+              "cancelled"
             ]
           }
         },
@@ -4442,6 +4486,7 @@
               "submission.created",
               "submission.updated",
               "submission.expired",
+              "submission.cancelled",
               "signature_request.updated",
               "combined_pdf.expired",
               "job.expired",
@@ -5328,6 +5373,7 @@
     },
     "sendAccountSlackNotificationTestMessage": {},
     "sendEmailActionTestEmail": {},
+    "sendSignatureRequest": {},
     "sendSlackNotificationTestMessage": {},
     "sendSupportFeedback": {
       "body": {
@@ -6301,6 +6347,22 @@
         "schema": {
           "type": "object",
           "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 255
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 254,
+              "pattern": "^[^ \t\n\u000b\f\r@]+@[^ \t\n\u000b\f\r@]+$",
+              "x-pattern-message": "must be an email address, like name@example.com"
+            },
             "metadata": {
               "type": "object"
             },
@@ -6363,6 +6425,14 @@
                 "string",
                 "null"
               ]
+            },
+            "access_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 4,
+              "maxLength": 64
             }
           },
           "minProperties": 1,
@@ -6668,6 +6738,13 @@
                 "string",
                 "null"
               ]
+            },
+            "signature_request_disclosure_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
             },
             "signature_request_email_attachments": {
               "type": [
@@ -7321,6 +7398,9 @@
             "override_account_expiry": {
               "type": "boolean"
             },
+            "single_use": {
+              "type": "boolean"
+            },
             "sync_fields": {
               "type": "boolean"
             }
@@ -7753,7 +7833,10 @@
                     "minimum": 1
                   },
                   "shape_border_color": {
-                    "type": "string",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
                     "pattern": "^[A-Fa-f0-9]{6}$",
                     "x-pattern-message": "must be a 6-digit hex color without #, like FF0000"
                   },
@@ -8095,6 +8178,7 @@
                   "submission.created",
                   "submission.updated",
                   "submission.expired",
+                  "submission.cancelled",
                   "signature_request.updated",
                   "combined_pdf.expired",
                   "job.expired",
@@ -8453,6 +8537,14 @@
                       "null"
                     ]
                   },
+                  "access_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 4,
+                    "maxLength": 64
+                  },
                   "ignore_unknown_fields": {
                     "type": "boolean"
                   },
@@ -8746,10 +8838,12 @@
     "POST /jobs/split_pdf": "splitPdf",
     "POST /jobs/watermark_pdf": "watermarkPdf",
     "POST /signature_requests/{signature_request_id}/events": "createSignatureRequestEvent",
+    "POST /signature_requests/{signature_request_id}/send": "sendSignatureRequest",
     "POST /signature_requests/{signature_request_id}/tokens": "createSignatureRequestToken",
     "POST /slack_notifications": "createAccountSlackNotification",
     "POST /slack_notifications/{slack_notification_id}/test_message": "sendAccountSlackNotificationTestMessage",
     "POST /submissions/batches": "createSubmissionBatch",
+    "POST /submissions/{submission_id}/cancel": "cancelSubmission",
     "POST /submissions/{submission_id}/generate_files": "generateSubmissionFiles",
     "POST /submissions/{submission_id}/generate_preview": "generateSubmissionPreview",
     "POST /support/feedback": "sendSupportFeedback",
@@ -9303,7 +9397,10 @@
             "minimum": 1
           },
           "shape_border_color": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "pattern": "^[A-Fa-f0-9]{6}$",
             "x-pattern-message": "must be a 6-digit hex color without #, like FF0000"
           },

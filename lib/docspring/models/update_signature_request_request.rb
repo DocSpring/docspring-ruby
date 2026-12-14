@@ -16,6 +16,12 @@ require 'time'
 module DocSpring
   # The settings to change. Properties left out keep their values.
   class UpdateSignatureRequestRequest < ApiModelBase
+    # The name of the person the request is for.
+    attr_accessor :name
+
+    # Their email address. Null when they have none.
+    attr_accessor :email
+
     # Your own data about the signature request, such as an ID from your app.
     attr_accessor :metadata
 
@@ -43,6 +49,9 @@ module DocSpring
     # The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
     attr_accessor :auth_phone_number_hash
 
+    # A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them. Null removes the code.
+    attr_accessor :access_code
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -68,6 +77,8 @@ module DocSpring
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'name' => :'name',
+        :'email' => :'email',
         :'metadata' => :'metadata',
         :'auth_type' => :'auth_type',
         :'auth_second_factor_type' => :'auth_second_factor_type',
@@ -76,7 +87,8 @@ module DocSpring
         :'auth_session_id_hash' => :'auth_session_id_hash',
         :'auth_user_id_hash' => :'auth_user_id_hash',
         :'auth_username_hash' => :'auth_username_hash',
-        :'auth_phone_number_hash' => :'auth_phone_number_hash'
+        :'auth_phone_number_hash' => :'auth_phone_number_hash',
+        :'access_code' => :'access_code'
       }
     end
 
@@ -93,6 +105,8 @@ module DocSpring
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'name' => :'String',
+        :'email' => :'String',
         :'metadata' => :'Hash<String, Object>',
         :'auth_type' => :'SignatureRequestAuthType',
         :'auth_second_factor_type' => :'SignatureRequestAuthSecondFactorType',
@@ -101,19 +115,23 @@ module DocSpring
         :'auth_session_id_hash' => :'String',
         :'auth_user_id_hash' => :'String',
         :'auth_username_hash' => :'String',
-        :'auth_phone_number_hash' => :'String'
+        :'auth_phone_number_hash' => :'String',
+        :'access_code' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'name',
+        :'email',
         :'auth_provider',
         :'auth_session_started_at',
         :'auth_session_id_hash',
         :'auth_user_id_hash',
         :'auth_username_hash',
-        :'auth_phone_number_hash'
+        :'auth_phone_number_hash',
+        :'access_code'
       ])
     end
 
@@ -142,6 +160,14 @@ module DocSpring
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'name')
+        self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'email')
+        self.email = attributes[:'email']
+      end
 
       if attributes.key?(:'metadata')
         if (value = attributes[:'metadata']).is_a?(Hash)
@@ -180,6 +206,10 @@ module DocSpring
       if attributes.key?(:'auth_phone_number_hash')
         self.auth_phone_number_hash = attributes[:'auth_phone_number_hash']
       end
+
+      if attributes.key?(:'access_code')
+        self.access_code = attributes[:'access_code']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -202,6 +232,8 @@ module DocSpring
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          name == o.name &&
+          email == o.email &&
           metadata == o.metadata &&
           auth_type == o.auth_type &&
           auth_second_factor_type == o.auth_second_factor_type &&
@@ -210,7 +242,8 @@ module DocSpring
           auth_session_id_hash == o.auth_session_id_hash &&
           auth_user_id_hash == o.auth_user_id_hash &&
           auth_username_hash == o.auth_username_hash &&
-          auth_phone_number_hash == o.auth_phone_number_hash
+          auth_phone_number_hash == o.auth_phone_number_hash &&
+          access_code == o.access_code
     end
 
     # @see the `==` method
@@ -222,7 +255,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [metadata, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash].hash
+      [name, email, metadata, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash, access_code].hash
     end
 
     # Builds the object from hash

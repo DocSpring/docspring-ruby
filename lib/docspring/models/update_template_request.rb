@@ -52,7 +52,7 @@ module DocSpring
     # The hosted form that /templates/{template_id}/form shows when its URL has no `mode` parameter: `web` (the web form), `visual` (the visual form, where fields are filled in on the PDF) or `dual` (both, in tabs). Only PDF templates have a visual form, so other templates accept only `web`.
     attr_accessor :default_form_mode
 
-    # Generate PDFs whose text and check fields stay fillable ("Generate Editable PDFs"). A submission's `editable` overrides it.
+    # Generate PDFs whose text and check fields stay fillable, with an empty signature field where a signature or initials field has no signature ("Generate Editable PDFs"). A submission's `editable` overrides it.
     attr_accessor :editable_submissions
 
     # The sites that can embed the template's live signature requests, its embedded template editor and its visual form: a host such as `app.example.com`, with an optional leading wildcard (`*.example.com`), port (`localhost:3000`) or scheme (`https://app.example.com`; without one, `http` and `https` both work), without a path. Each one is stored in lowercase, without a trailing slash. Browsers open a live signature request in a frame only on these sites (and DocSpring's), so with an empty list it can't be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. A visual form embedded with Visual Forms JS loads only on these sites, and on any site when the list is empty. Web Forms JS isn't restricted.
@@ -96,6 +96,9 @@ module DocSpring
 
     # Where the web form sends people after they submit it, instead of showing its success screen. After its `?` or `#`, it can have variables such as `{{ data.first_name }}`, which the form fills in with what they submitted.
     attr_accessor :redirect_url
+
+    # Your own electronic records and signatures disclosure: the page that "I agree to use electronic records and signatures" links to on the signing form, where you tell signers how to get a paper copy and how to withdraw their consent. Null links to DocSpring's disclosure. The audit trail records the page each signer was shown.
+    attr_accessor :signature_request_disclosure_url
 
     # How DocSpring's completed emails send the signed PDF to your signers and CCs: `attachment` (attached, or a download link when it's too big to attach) or `link` (a download link). Null uses your account's rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.
     attr_accessor :signature_request_email_attachments
@@ -184,6 +187,9 @@ module DocSpring
     # Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.
     attr_accessor :override_account_expiry
 
+    # Whether the template is a document sent for signature once. A single-use template isn't in the list of templates and doesn't count toward the plan's templates, and it makes one live signature request (test requests are unlimited). A live submission without signature requests is refused. Set it to false to save the document as a template, which is refused when the plan has no room for another template. A template can't be made single-use after it's created.
+    attr_accessor :single_use
+
     # Add a field for each value the template's code or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates and page designs: a Word template takes it with its document, in PUT /templates/{template_id}/document or PUT /templates/{template_id}/document/upload.
     attr_accessor :sync_fields
 
@@ -239,6 +245,7 @@ module DocSpring
         :'public_submissions' => :'public_submissions',
         :'public_web_form' => :'public_web_form',
         :'redirect_url' => :'redirect_url',
+        :'signature_request_disclosure_url' => :'signature_request_disclosure_url',
         :'signature_request_email_attachments' => :'signature_request_email_attachments',
         :'signature_request_from_address' => :'signature_request_from_address',
         :'signature_request_include_signing_token' => :'signature_request_include_signing_token',
@@ -268,6 +275,7 @@ module DocSpring
         :'html_engine' => :'html_engine',
         :'layout' => :'layout',
         :'override_account_expiry' => :'override_account_expiry',
+        :'single_use' => :'single_use',
         :'sync_fields' => :'sync_fields'
       }
     end
@@ -312,6 +320,7 @@ module DocSpring
         :'public_submissions' => :'Boolean',
         :'public_web_form' => :'Boolean',
         :'redirect_url' => :'String',
+        :'signature_request_disclosure_url' => :'String',
         :'signature_request_email_attachments' => :'SignatureRequestEmailAttachments',
         :'signature_request_from_address' => :'String',
         :'signature_request_include_signing_token' => :'Boolean',
@@ -341,6 +350,7 @@ module DocSpring
         :'html_engine' => :'TemplateHTMLEngine',
         :'layout' => :'Hash<String, Object>',
         :'override_account_expiry' => :'Boolean',
+        :'single_use' => :'Boolean',
         :'sync_fields' => :'Boolean'
       }
     end
@@ -353,6 +363,7 @@ module DocSpring
         :'page_list',
         :'encrypt_pdfs_password',
         :'redirect_url',
+        :'signature_request_disclosure_url',
         :'signature_request_email_attachments',
         :'signature_request_from_address',
         :'signature_request_from_name',
@@ -506,6 +517,10 @@ module DocSpring
         self.redirect_url = attributes[:'redirect_url']
       end
 
+      if attributes.key?(:'signature_request_disclosure_url')
+        self.signature_request_disclosure_url = attributes[:'signature_request_disclosure_url']
+      end
+
       if attributes.key?(:'signature_request_email_attachments')
         self.signature_request_email_attachments = attributes[:'signature_request_email_attachments']
       end
@@ -640,6 +655,10 @@ module DocSpring
         self.override_account_expiry = attributes[:'override_account_expiry']
       end
 
+      if attributes.key?(:'single_use')
+        self.single_use = attributes[:'single_use']
+      end
+
       if attributes.key?(:'sync_fields')
         self.sync_fields = attributes[:'sync_fields']
       end
@@ -702,6 +721,7 @@ module DocSpring
           public_submissions == o.public_submissions &&
           public_web_form == o.public_web_form &&
           redirect_url == o.redirect_url &&
+          signature_request_disclosure_url == o.signature_request_disclosure_url &&
           signature_request_email_attachments == o.signature_request_email_attachments &&
           signature_request_from_address == o.signature_request_from_address &&
           signature_request_include_signing_token == o.signature_request_include_signing_token &&
@@ -731,6 +751,7 @@ module DocSpring
           html_engine == o.html_engine &&
           layout == o.layout &&
           override_account_expiry == o.override_account_expiry &&
+          single_use == o.single_use &&
           sync_fields == o.sync_fields
     end
 
@@ -743,7 +764,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, output_format, parent_folder_id, locked, page_list, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, sync_fields].hash
+      [name, description, output_format, parent_folder_id, locked, page_list, add_signature_request_submission_id_footers, ai_field_naming_language, allow_additional_properties, allow_skipping_optional_fields, continue_before_optional_fields, default_form_mode, editable_submissions, embed_domains, embed_edit_allow_settings, embed_edit_allow_versioning, embed_edit_allow_document_replacement, encrypt_pdfs, encrypt_pdfs_password, expire_submissions, expire_after, expiration_interval, merge_audit_trail_pdf, parse_dates_using_template_date_format, public_submissions, public_web_form, redirect_url, signature_request_disclosure_url, signature_request_email_attachments, signature_request_from_address, signature_request_include_signing_token, signature_request_from_name, signature_request_notification_emails, signature_request_reply_to, signature_request_signing_url, success_title, success_message, show_fill_again_button, form_sections_in_order, defaults, field_dependencies, field_groups, form_sections, signer_roles, signature_request_cc, predefined_fields, predefined_fields_sample_data, html, scss, header_html, footer_html, html_engine_options, html_escape_data, markdown, html_engine, layout, override_account_expiry, single_use, sync_fields].hash
     end
 
     # Builds the object from hash

@@ -91,6 +91,9 @@ module DocSpring
     # The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
     attr_accessor :auth_phone_number_hash
 
+    # Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again.
+    attr_accessor :access_code_required
+
     # The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data.
     attr_accessor :ip_address
 
@@ -153,6 +156,7 @@ module DocSpring
         :'auth_user_id_hash' => :'auth_user_id_hash',
         :'auth_username_hash' => :'auth_username_hash',
         :'auth_phone_number_hash' => :'auth_phone_number_hash',
+        :'access_code_required' => :'access_code_required',
         :'ip_address' => :'ip_address',
         :'user_agent' => :'user_agent',
         :'created_at' => :'created_at',
@@ -198,6 +202,7 @@ module DocSpring
         :'auth_user_id_hash' => :'String',
         :'auth_username_hash' => :'String',
         :'auth_phone_number_hash' => :'String',
+        :'access_code_required' => :'Boolean',
         :'ip_address' => :'String',
         :'user_agent' => :'String',
         :'created_at' => :'Time',
@@ -411,6 +416,12 @@ module DocSpring
         self.auth_phone_number_hash = nil
       end
 
+      if attributes.key?(:'access_code_required')
+        self.access_code_required = attributes[:'access_code_required']
+      else
+        self.access_code_required = nil
+      end
+
       if attributes.key?(:'ip_address')
         self.ip_address = attributes[:'ip_address']
       else
@@ -477,6 +488,10 @@ module DocSpring
         invalid_properties.push('invalid value for "auth_second_factor_type", auth_second_factor_type cannot be nil.')
       end
 
+      if @access_code_required.nil?
+        invalid_properties.push('invalid value for "access_code_required", access_code_required cannot be nil.')
+      end
+
       if @created_at.nil?
         invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
       end
@@ -501,6 +516,7 @@ module DocSpring
       return false if @state.nil?
       return false if @auth_type.nil?
       return false if @auth_second_factor_type.nil?
+      return false if @access_code_required.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
       true
@@ -597,6 +613,16 @@ module DocSpring
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] access_code_required Value to be assigned
+    def access_code_required=(access_code_required)
+      if access_code_required.nil?
+        fail ArgumentError, 'access_code_required cannot be nil'
+      end
+
+      @access_code_required = access_code_required
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] created_at Value to be assigned
     def created_at=(created_at)
       if created_at.nil?
@@ -646,6 +672,7 @@ module DocSpring
           auth_user_id_hash == o.auth_user_id_hash &&
           auth_username_hash == o.auth_username_hash &&
           auth_phone_number_hash == o.auth_phone_number_hash &&
+          access_code_required == o.access_code_required &&
           ip_address == o.ip_address &&
           user_agent == o.user_agent &&
           created_at == o.created_at &&
@@ -661,7 +688,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, submission_id, name, email, fields, metadata, role, sort_order, send_email, signing_step, sent_at, email_status, state, data, viewed_at, completed_at, declined_at, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash, ip_address, user_agent, created_at, updated_at].hash
+      [id, submission_id, name, email, fields, metadata, role, sort_order, send_email, signing_step, sent_at, email_status, state, data, viewed_at, completed_at, declined_at, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash, access_code_required, ip_address, user_agent, created_at, updated_at].hash
     end
 
     # Builds the object from hash

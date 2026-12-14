@@ -13,6 +13,7 @@ docs/AskSupportHelpRequest.md
 docs/AuthenticationCheck.md
 docs/BarcodeSymbology.md
 docs/Base64JobSource.md
+docs/CancelSubmissionRequest.md
 docs/CheckCharacter.md
 docs/Client.md
 docs/CombinedFieldType.md
@@ -299,6 +300,7 @@ lib/docspring/models/ask_support_help_request.rb
 lib/docspring/models/authentication_check.rb
 lib/docspring/models/barcode_symbology.rb
 lib/docspring/models/base64_job_source.rb
+lib/docspring/models/cancel_submission_request.rb
 lib/docspring/models/check_character.rb
 lib/docspring/models/combined_field_type.rb
 lib/docspring/models/combined_pdf.rb
@@ -578,6 +580,7 @@ spec/models/ask_support_help_request_spec.rb
 spec/models/authentication_check_spec.rb
 spec/models/barcode_symbology_spec.rb
 spec/models/base64_job_source_spec.rb
+spec/models/cancel_submission_request_spec.rb
 spec/models/check_character_spec.rb
 spec/models/combined_field_type_spec.rb
 spec/models/combined_pdf_files_spec.rb

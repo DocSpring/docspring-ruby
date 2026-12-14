@@ -53,7 +53,7 @@
 | **shape_type** | [**ShapeType**](ShapeType.md) | The shape a field with display_type `shape` draws. | [optional] |
 | **shape_sides** | **Integer** | The number of sides of a `polygon` shape. | [optional] |
 | **shape_border_width** | **Integer** | The width of a shape's border, in points, a whole number. | [optional] |
-| **shape_border_color** | **String** | The color of a shape's border, as 6 hex digits without `#`. | [optional] |
+| **shape_border_color** | **String** | The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color. | [optional] |
 | **shape_fill_color** | **String** | The color a shape is filled with, as 6 hex digits without `#`. Null for no fill. | [optional] |
 | **check_character** | [**CheckCharacter**](CheckCharacter.md) | The character that a ticked check box prints. | [optional] |
 | **check_color** | **String** | The color of the check mark, as 6 hex digits without `#`. Null uses the template's default. | [optional] |

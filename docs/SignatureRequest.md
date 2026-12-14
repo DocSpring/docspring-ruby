@@ -29,6 +29,7 @@
 | **auth_user_id_hash** | **String** | Their user ID in your app, or a SHA-256 hash of a salt and the user ID. |  |
 | **auth_username_hash** | **String** | Their username in your app, or a SHA-256 hash of a salt and the username. |  |
 | **auth_phone_number_hash** | **String** | The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number. |  |
+| **access_code_required** | **Boolean** | Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again. |  |
 | **ip_address** | **String** | The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data. |  |
 | **user_agent** | **String** | The User-Agent header of the browser they completed the signature request with. Null in the events of a webhook that leaves out submission data. |  |
 | **created_at** | **Time** | When the signature request was created. |  |
@@ -65,6 +66,7 @@ instance = DocSpring::SignatureRequest.new(
   auth_user_id_hash: null,
   auth_username_hash: null,
   auth_phone_number_hash: null,
+  access_code_required: null,
   ip_address: null,
   user_agent: null,
   created_at: null,

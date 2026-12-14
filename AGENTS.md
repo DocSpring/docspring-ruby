@@ -32,7 +32,7 @@ keeps it.
   or a mobile app. Signers use signing links or the embedded signing form instead (see Signature requests).
 - `test_authentication` checks the credentials.
 
-## Generate PDFs
+## Create submissions
 
 - Read a template's data shape before writing the request: `get_template_schema` returns the
   JSON Schema of its submission data (its field names and types), and `get_template_model_code`

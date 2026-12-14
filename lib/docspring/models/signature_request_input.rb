@@ -55,6 +55,9 @@ module DocSpring
     # The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
     attr_accessor :auth_phone_number_hash
 
+    # A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them.
+    attr_accessor :access_code
+
     # Leave out names in `fields` that the template doesn't have, for one field list that you send with several templates. Without it, an unknown name makes the submission `invalid_data`.
     attr_accessor :ignore_unknown_fields
 
@@ -105,6 +108,7 @@ module DocSpring
         :'auth_user_id_hash' => :'auth_user_id_hash',
         :'auth_username_hash' => :'auth_username_hash',
         :'auth_phone_number_hash' => :'auth_phone_number_hash',
+        :'access_code' => :'access_code',
         :'ignore_unknown_fields' => :'ignore_unknown_fields',
         :'prefilled_values_editable' => :'prefilled_values_editable',
         :'send_email' => :'send_email',
@@ -138,6 +142,7 @@ module DocSpring
         :'auth_user_id_hash' => :'String',
         :'auth_username_hash' => :'String',
         :'auth_phone_number_hash' => :'String',
+        :'access_code' => :'String',
         :'ignore_unknown_fields' => :'Boolean',
         :'prefilled_values_editable' => :'Boolean',
         :'send_email' => :'Boolean',
@@ -156,6 +161,7 @@ module DocSpring
         :'auth_user_id_hash',
         :'auth_username_hash',
         :'auth_phone_number_hash',
+        :'access_code',
       ])
     end
 
@@ -241,6 +247,10 @@ module DocSpring
         self.auth_phone_number_hash = attributes[:'auth_phone_number_hash']
       end
 
+      if attributes.key?(:'access_code')
+        self.access_code = attributes[:'access_code']
+      end
+
       if attributes.key?(:'ignore_unknown_fields')
         self.ignore_unknown_fields = attributes[:'ignore_unknown_fields']
       end
@@ -301,6 +311,7 @@ module DocSpring
           auth_user_id_hash == o.auth_user_id_hash &&
           auth_username_hash == o.auth_username_hash &&
           auth_phone_number_hash == o.auth_phone_number_hash &&
+          access_code == o.access_code &&
           ignore_unknown_fields == o.ignore_unknown_fields &&
           prefilled_values_editable == o.prefilled_values_editable &&
           send_email == o.send_email &&
@@ -316,7 +327,7 @@ module DocSpring
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, email, fields, metadata, role, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash, ignore_unknown_fields, prefilled_values_editable, send_email, signing_step].hash
+      [name, email, fields, metadata, role, auth_type, auth_second_factor_type, auth_provider, auth_session_started_at, auth_session_id_hash, auth_user_id_hash, auth_username_hash, auth_phone_number_hash, access_code, ignore_unknown_fields, prefilled_values_editable, send_email, signing_step].hash
     end
 
     # Builds the object from hash

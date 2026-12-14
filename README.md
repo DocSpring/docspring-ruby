@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Ruby code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.9.0. Requires Ruby >= 2.7.
+Version 4.10.0. Requires Ruby >= 2.7.
 
 ## Install and configure
 
@@ -58,7 +58,7 @@ client = DocSpring::Client.new(
 )
 ```
 
-## Generate a PDF
+## Create a submission
 
 Fill a template with data (use your template's ID in place of `tpl_1234567890abcdef01`):
 
@@ -93,6 +93,7 @@ Ruby code for every method.
 | [`add_page_numbers`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#add_page_numbers) | Add page numbers |
 | [`add_template_fields`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#add_template_fields) | Add fields to a template |
 | [`ask_support_help`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#ask_support_help) | Ask for help |
+| [`cancel_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#cancel_submission) | Cancel a submission's signature requests |
 | [`compress_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#compress_pdf) | Compress a PDF |
 | [`copy_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#copy_template) | Copy a template |
 | [`create_account_email_action`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_account_email_action) | Create an account email action |
@@ -105,8 +106,8 @@ Ruby code for every method.
 | [`create_signature_request_event`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_signature_request_event) | Record a signature request event |
 | [`create_signature_request_token`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_signature_request_token) | Create a signature request token |
 | [`create_slack_notification`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_slack_notification) | Create a Slack notification |
-| [`create_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission) | Generate a PDF |
-| [`create_submission_batch`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission_batch) | Generate PDFs in a batch |
+| [`create_submission`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission) | Create a submission |
+| [`create_submission_batch`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_submission_batch) | Create a submission batch |
 | [`create_template`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_template) | Create a template |
 | [`create_template_preview`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_template_preview) | Preview a template with data |
 | [`create_webhook`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#create_webhook) | Create a webhook |
@@ -185,6 +186,7 @@ Ruby code for every method.
 | [`send_account_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_account_email_action_test_email) | Send a test email for an account email action |
 | [`send_account_slack_notification_test_message`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_account_slack_notification_test_message) | Send a test message for an account Slack notification |
 | [`send_email_action_test_email`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_email_action_test_email) | Send a test email |
+| [`send_signature_request`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_signature_request) | Send a signature request |
 | [`send_slack_notification_test_message`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_slack_notification_test_message) | Send a test Slack message |
 | [`send_support_feedback`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#send_support_feedback) | Send feedback |
 | [`split_pdf`](https://github.com/DocSpring/docspring-ruby/blob/main/docs/Client.md#split_pdf) | Split a PDF |
